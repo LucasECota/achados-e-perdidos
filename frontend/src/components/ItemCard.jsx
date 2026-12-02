@@ -4,7 +4,10 @@ import { StatusBadge, TypeBadge } from './Badge.jsx';
 
 export default function ItemCard({ item }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
+    // h-full: todos os cards de uma linha do grid ficam com a mesma altura.
+    // Textos longos ficam em uma linha com "..." (truncate); o texto completo
+    // continua no HTML (leitores de tela leem tudo) e aparece ao passar o mouse (title).
+    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
       {item.imageUrl ? (
         <img src={item.imageUrl} alt={`Foto: ${item.title}`} className="h-44 w-full object-cover" />
       ) : (
@@ -17,14 +20,14 @@ export default function ItemCard({ item }) {
           <TypeBadge type={item.type} />
           {item.status === 'RESOLVED' && <StatusBadge status={item.status} />}
         </div>
-        <h2 className="text-lg font-semibold">
+        <h2 className="truncate text-lg font-semibold" title={item.title}>
           <Link to={`/objetos/${item.id}`} className="after:absolute after:inset-0 hover:underline">{item.title}</Link>
         </h2>
-        <p className="line-clamp-2 text-sm text-neutral-700">{item.description}</p>
-        <dl className="mt-auto grid grid-cols-[auto_1fr] gap-x-2 text-sm text-neutral-600">
-          <dt className="font-medium">Local:</dt><dd>{item.location}</dd>
+        <p className="truncate text-sm text-neutral-700" title={item.description}>{item.description}</p>
+        <dl className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 text-sm text-neutral-600">
+          <dt className="font-medium">Local:</dt><dd className="truncate" title={item.location}>{item.location}</dd>
           <dt className="font-medium">Data:</dt><dd>{formatDate(item.date)}</dd>
-          <dt className="font-medium">Categoria:</dt><dd>{item.category}</dd>
+          <dt className="font-medium">Categoria:</dt><dd className="truncate" title={item.category}>{item.category}</dd>
         </dl>
       </div>
     </article>

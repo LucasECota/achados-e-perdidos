@@ -5,6 +5,7 @@ import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import Loading from '../components/Loading.jsx';
 import Alert from '../components/Alert.jsx';
+import BackLink from '../components/BackLink.jsx';
 import { formatDateTime } from '../utils/format.js';
 
 const POLL_MS = 5000;
@@ -42,8 +43,8 @@ export default function ConversationPage() {
 
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4">
+      <BackLink fallback="/mensagens" historyBack={false}>Todas as conversas</BackLink>
       <header>
-        <Link to="/mensagens" className="text-sm text-ufop-600 underline">← Todas as conversas</Link>
         <h1 className="text-xl font-bold">Conversa com {other.name}</h1>
         <p className="text-sm text-neutral-600">Sobre: <Link to={`/objetos/${data.item.id}`} className="underline">{data.item.title}</Link></p>
       </header>

@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { itemsApi } from '../api/services.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import Loading from '../components/Loading.jsx';
 import Alert from '../components/Alert.jsx';
+import BackLink from '../components/BackLink.jsx';
 import { StatusBadge, TypeBadge } from '../components/Badge.jsx';
 import { formatDate } from '../utils/format.js';
 
@@ -41,7 +42,9 @@ export default function ItemDetailPage() {
   };
 
   return (
-    <article className="mx-auto grid max-w-4xl gap-6 rounded-lg bg-white p-6 shadow-sm md:grid-cols-2">
+    <div className="mx-auto flex max-w-4xl flex-col gap-4">
+      <BackLink fallback="/objetos" />
+      <article className="grid gap-6 rounded-lg bg-white p-6 shadow-sm md:grid-cols-2">
       {item.imageUrl
         ? <img src={item.imageUrl} alt={`Foto: ${item.title}`} className="w-full rounded object-cover" />
         : <div className="flex min-h-48 items-center justify-center rounded bg-neutral-100 text-neutral-500">Sem foto</div>}
@@ -74,8 +77,8 @@ export default function ItemDetailPage() {
             <button className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">Enviar mensagem</button>
           </form>
         )}
-        <Link to="/objetos" className="text-sm text-ufop-600 underline">← Voltar para os objetos</Link>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }

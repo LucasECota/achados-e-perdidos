@@ -36,6 +36,12 @@
   outline-color: #fff;
 }
 
+/* Placeholder com contraste 4,7:1 sobre branco (o padrão do Tailwind fica abaixo de 4,5:1) */
+::placeholder {
+  color: var(--color-neutral-500);
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

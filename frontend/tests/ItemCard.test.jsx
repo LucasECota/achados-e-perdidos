@@ -41,6 +41,14 @@ describe('ItemCard', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
+  it('textos longos ficam em uma linha, com o texto completo disponível', () => {
+    const description = 'Carteira preta com documentos, cartões, uma nota de 20 reais e uma foto 3x4';
+    renderCard({ description });
+    const p = screen.getByText(description);
+    expect(p).toHaveClass('truncate');
+    expect(p).toHaveAttribute('title', description);
+  });
+
   it('marca itens resolvidos', () => {
     renderCard({ status: 'RESOLVED' });
     expect(screen.getByText('Resolvido')).toBeInTheDocument();

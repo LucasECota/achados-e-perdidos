@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { itemsApi } from '../api/services.js';
 import FormField from '../components/FormField.jsx';
+import ImageUpload from '../components/ImageUpload.jsx';
 import Alert from '../components/Alert.jsx';
 import { toFieldErrors } from '../utils/fieldErrors.js';
 
@@ -12,12 +13,10 @@ export default function NewItemPage() {
   const [categories, setCategories] = useState([]);
   const [params] = useSearchParams();
   const [type, setType] = useState(params.get('tipo') === 'FOUND' ? 'FOUND' : 'LOST');
-  const [preview, setPreview] = useState(null);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => { itemsApi.categories().then(setCategories); }, []);
-  useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview]);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -66,15 +65,7 @@ export default function NewItemPage() {
           <FormField label={isLost ? 'Data da perda' : 'Data em que encontrou'} name="date" type="date" max={today()} defaultValue={today()} required error={fe.date} />
         </div>
         <FormField label={isLost ? 'Onde perdeu?' : 'Onde encontrou?'} name="location" required placeholder="Ex.: Biblioteca, sala 12 do ICEB" error={fe.location} />
-        <FormField
-          label="Foto (opcional)"
-          name="image"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          hint="JPG, PNG ou WEBP, até 5 MB"
-          onChange={(e) => setPreview(e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : null)}
-        />
-        {preview && <img src={preview} alt="Pré-visualização da foto" className="max-h-60 rounded object-contain" />}
+        <ImageUpload name="image" error={fe.image} />
 
         <button disabled={submitting} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700 disabled:opacity-60">
           {submitting ? 'Publicando...' : 'Publicar'}

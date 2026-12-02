@@ -38,7 +38,7 @@ export default function LoginPage() {
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         {location.state?.message && !error && <Alert type="success">{location.state.message}</Alert>}
         {error && !error.details && <Alert>{error.message}</Alert>}
-        <FormField label="Email institucional" type="email" autoComplete="email" required value={form.email} onChange={set('email')} error={fieldErrors.email} />
+        <FormField label="Email institucional" type="email" autoComplete="email" required placeholder="nome@aluno.ufop.edu.br" value={form.email} onChange={set('email')} error={fieldErrors.email} />
         <FormField label="Senha" type="password" autoComplete="current-password" required value={form.password} onChange={set('password')} error={fieldErrors.password} />
         <button disabled={submitting} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700 disabled:opacity-60">
           {submitting ? 'Entrando...' : 'Entrar'}
