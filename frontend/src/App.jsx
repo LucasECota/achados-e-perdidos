@@ -1,0 +1,32 @@
+import { Route, Routes } from 'react-router';
+import Layout from './components/Layout.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import HomePage from './pages/HomePage.jsx';
+import ItemDetailPage from './pages/ItemDetailPage.jsx';
+import NewItemPage from './pages/NewItemPage.jsx';
+import MyItemsPage from './pages/MyItemsPage.jsx';
+import ConversationsPage from './pages/ConversationsPage.jsx';
+import ConversationPage from './pages/ConversationPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/cadastro" element={<RegisterPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route index element={<HomePage />} />
+          <Route path="/objetos/novo" element={<NewItemPage />} />
+          <Route path="/objetos/:id" element={<ItemDetailPage />} />
+          <Route path="/minhas-publicacoes" element={<MyItemsPage />} />
+          <Route path="/mensagens" element={<ConversationsPage />} />
+          <Route path="/mensagens/:id" element={<ConversationPage />} />
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}

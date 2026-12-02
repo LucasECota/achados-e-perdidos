@@ -1,0 +1,67 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { conversationsApi } from '../api/services.js';
+import { useAsync } from '../hooks/useAsync.js';
+import { useAuth } from '../contexts/AuthContext.jsx';
+import Loading from '../components/Loading.jsx';
+import Alert from '../components/Alert.jsx';
+import { formatDateTime } from '../utils/format.js';
+
+const POLL_MS = 5000;
+
+export default function ConversationPage() {
+  const { id } = useParams();
+  const { user } = useAuth();
+  const { data, error, loading, reload } = useAsync(() => conversationsApi.get(id), [id]);
+  const [text, setText] = useState('');
+  const endRef = useRef(null);
+
+  // Atualização simples por polling (pode ser trocada por WebSocket depois)
+  useEffect(() => {
+    const timer = setInterval(reload, POLL_MS);
+    return () => clearInterval(timer);
+  }, [reload]);
+
+  useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [data?.messages.length]);
+
+  if (loading && !data) return <Loading />;
+  if (error) return <Alert>{error.message}</Alert>;
+
+  const other = data.requester.id === user.id ? data.item.author : data.requester;
+
+  const send = async (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    await conversationsApi.send(id, text);
+    setText('');
+    reload();
+  };
+
+  return (
+    <section className="mx-auto flex max-w-3xl flex-col gap-4">
+      <header>
+        <Link to="/mensagens" className="text-sm text-blue-700 underline">← Todas as conversas</Link>
+        <h1 className="text-xl font-bold">Conversa com {other.name}</h1>
+        <p className="text-sm text-slate-600">Sobre: <Link to={`/objetos/${data.item.id}`} className="underline">{data.item.title}</Link></p>
+      </header>
+      <ol aria-label="Mensagens" aria-live="polite" className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-lg bg-white p-4 shadow-sm">
+        {data.messages.map((m) => {
+          const mine = m.senderId === user.id;
+          return (
+            <li key={m.id} className={`max-w-[80%] rounded-lg px-3 py-2 ${mine ? 'self-end bg-blue-700 text-white' : 'self-start bg-slate-100'}`}>
+              <span className="sr-only">{mine ? 'Você' : other.name}: </span>
+              <p className="whitespace-pre-line">{m.content}</p>
+              <time dateTime={m.createdAt} className={`block text-xs ${mine ? 'text-blue-100' : 'text-slate-500'}`}>{formatDateTime(m.createdAt)}</time>
+            </li>
+          );
+        })}
+        <li ref={endRef} aria-hidden="true" />
+      </ol>
+      <form onSubmit={send} className="flex gap-2">
+        <label htmlFor="new-msg" className="sr-only">Nova mensagem</label>
+        <input id="new-msg" value={text} onChange={(e) => setText(e.target.value)} placeholder="Escreva uma mensagem..." className="flex-1 rounded border border-slate-400 px-3 py-2" />
+        <button className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800">Enviar</button>
+      </form>
+    </section>
+  );
+}
