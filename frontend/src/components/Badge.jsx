@@ -6,6 +6,6 @@ export function TypeBadge({ type }) {
 }
 
 export function StatusBadge({ status }) {
-  const color = status === 'RESOLVED' ? 'bg-slate-600 text-white' : 'bg-amber-100 text-amber-900';
+  const color = status === 'RESOLVED' ? 'bg-neutral-600 text-white' : 'bg-amber-100 text-amber-900';
   return <span className={`${color} rounded px-2 py-0.5 text-xs font-semibold`}>{STATUS_LABELS[status]}</span>;
 }

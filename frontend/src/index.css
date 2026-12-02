@@ -1,14 +1,39 @@
 @import "tailwindcss";
 
+/*
+ * Paleta baseada no site ufop.br:
+ *  - vinho institucional #962038 (faixa superior)
+ *  - cinzas escuros do menu (#2F2F2F) e do rodapé (#404040)
+ */
 @theme {
-  --color-lost: #b91c1c;   /* vermelho: objeto perdido */
-  --color-found: #15803d;  /* verde: objeto encontrado */
+  --color-ufop-50: #fbeef1;
+  --color-ufop-100: #f5d5dc;
+  --color-ufop-200: #e9a9b6;
+  --color-ufop-300: #d6788c;
+  --color-ufop-400: #bd4a63;
+  --color-ufop-500: #a8304a;
+  --color-ufop-600: #962038; /* vinho UFOP */
+  --color-ufop-700: #7d1a2f;
+  --color-ufop-800: #641526;
+  --color-ufop-900: #4a0f1c;
+
+  --color-ufop-nav: #2f2f2f;    /* barra de menu */
+  --color-ufop-footer: #404040; /* rodapé */
+  --color-ufop-line: #5f5f5f;   /* divisórias no menu */
+
+  /* Tipos de publicação (cores também presentes no tema da UFOP) */
+  --color-lost: #ab3901;   /* laranja queimado: perdido */
+  --color-found: #355918;  /* verde: encontrado */
 }
 
 /* Foco sempre visível para navegação por teclado */
 :focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid var(--color-ufop-600);
   outline-offset: 2px;
+}
+/* Sobre fundos escuros (cabeçalho, menu, rodapé) o foco fica branco */
+.on-dark :focus-visible {
+  outline-color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {

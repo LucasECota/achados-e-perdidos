@@ -12,10 +12,10 @@ export default function SearchFilters({ initial, onSearch }) {
   const submit = (e) => { e.preventDefault(); onSearch(filters); };
   const clear = () => { const empty = { q: '', type: '', category: '', location: '' }; setFilters(empty); onSearch(empty); };
 
-  const inputClass = 'rounded border border-slate-400 bg-white px-3 py-2';
+  const inputClass = 'rounded border border-neutral-400 bg-white px-3 py-2';
 
   return (
-    <form role="search" onSubmit={submit} className="grid gap-3 rounded-lg bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+    <search><form onSubmit={submit} className="grid gap-3 rounded-lg bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
       <label className="flex flex-col gap-1 text-sm font-medium lg:col-span-2">
         Buscar
         <input type="search" value={filters.q} onChange={set('q')} placeholder="Nome ou palavra-chave" className={inputClass} />
@@ -40,9 +40,9 @@ export default function SearchFilters({ initial, onSearch }) {
         <input value={filters.location} onChange={set('location')} placeholder="Ex.: Biblioteca" className={inputClass} />
       </label>
       <div className="flex gap-2 sm:col-span-2 lg:col-span-5">
-        <button type="submit" className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800">Buscar</button>
-        <button type="button" onClick={clear} className="rounded border border-slate-400 px-4 py-2 font-medium hover:bg-slate-100">Limpar filtros</button>
+        <button type="submit" className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">Buscar</button>
+        <button type="button" onClick={clear} className="rounded border border-neutral-400 px-4 py-2 font-medium hover:bg-neutral-100">Limpar filtros</button>
       </div>
-    </form>
+    </form></search>
   );
 }

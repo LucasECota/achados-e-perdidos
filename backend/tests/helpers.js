@@ -1,0 +1,50 @@
+import request from 'supertest';
+import { app } from '../src/app.js';
+import { prisma } from '../src/lib/prisma.js';
+
+export const api = () => request(app);
+
+/** Apaga todos os dados entre os testes (a ordem respeita as chaves estrangeiras). */
+export async function resetDb() {
+  await prisma.message.deleteMany();
+  await prisma.conversation.deleteMany();
+  await prisma.item.deleteMany();
+  await prisma.user.deleteMany();
+}
+
+let counter = 0;
+
+/** Cria um usuário pela API e devolve { user, token, password }. */
+export async function createUser(overrides = {}) {
+  counter += 1;
+  const data = {
+    name: `Usuário ${counter}`,
+    email: `usuario${counter}@aluno.ufop.edu.br`,
+    password: 'senha-de-teste',
+    ...overrides,
+  };
+  const res = await api().post('/api/auth/register').send(data).expect(201);
+  return { ...res.body, password: data.password };
+}
+
+export const auth = (token) => ({ Authorization: `Bearer ${token}` });
+
+export const validItem = (overrides = {}) => ({
+  type: 'LOST',
+  title: 'Garrafa térmica azul',
+  description: 'Garrafa de inox azul com adesivo',
+  category: 'Garrafas e utensílios',
+  location: 'Biblioteca',
+  date: '2026-11-28',
+  ...overrides,
+});
+
+/** Cria um item pela API (multipart, como o frontend envia). */
+export async function createItem(token, overrides = {}) {
+  const req = api().post('/api/items').set(auth(token));
+  for (const [key, value] of Object.entries(validItem(overrides))) req.field(key, value);
+  const res = await req.expect(201);
+  return res.body;
+}
+
+export { prisma };

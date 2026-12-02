@@ -12,11 +12,11 @@ export default function ItemDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { data: item, error, loading, reload } = useAsync(() => itemsApi.get(id), [id]);
+  const { data: item, error, loading, reload } = useAsync(() => itemsApi.get(id), id);
   const [message, setMessage] = useState('');
   const [actionError, setActionError] = useState(null);
 
-  if (loading) return <Loading />;
+  if (loading && !item) return <Loading />;
   if (error) return <Alert>{error.message}</Alert>;
 
   const isAuthor = item.author.id === user.id;
@@ -44,11 +44,11 @@ export default function ItemDetailPage() {
     <article className="mx-auto grid max-w-4xl gap-6 rounded-lg bg-white p-6 shadow-sm md:grid-cols-2">
       {item.imageUrl
         ? <img src={item.imageUrl} alt={`Foto: ${item.title}`} className="w-full rounded object-cover" />
-        : <div className="flex min-h-48 items-center justify-center rounded bg-slate-100 text-slate-500">Sem foto</div>}
+        : <div className="flex min-h-48 items-center justify-center rounded bg-neutral-100 text-neutral-500">Sem foto</div>}
       <div className="flex flex-col gap-3">
         <div className="flex gap-2"><TypeBadge type={item.type} /><StatusBadge status={item.status} /></div>
         <h1 className="text-2xl font-bold">{item.title}</h1>
-        <p className="whitespace-pre-line text-slate-700">{item.description}</p>
+        <p className="whitespace-pre-line text-neutral-700">{item.description}</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
           <dt className="font-medium">Categoria</dt><dd>{item.category}</dd>
           <dt className="font-medium">Local</dt><dd>{item.location}</dd>
@@ -60,7 +60,7 @@ export default function ItemDetailPage() {
 
         {isAuthor ? (
           <div className="mt-auto flex flex-wrap gap-2">
-            <button onClick={toggleStatus} className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800">
+            <button onClick={toggleStatus} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">
               {item.status === 'OPEN' ? 'Marcar como resolvido' : 'Reabrir publicação'}
             </button>
             <button onClick={remove} className="rounded border border-red-700 px-4 py-2 font-medium text-red-700 hover:bg-red-50">Excluir</button>
@@ -70,11 +70,11 @@ export default function ItemDetailPage() {
             <label htmlFor="msg" className="text-sm font-medium">
               {item.type === 'LOST' ? 'Encontrou este objeto? Fale com quem perdeu:' : 'É seu? Fale com quem encontrou:'}
             </label>
-            <textarea id="msg" required rows={3} value={message} onChange={(e) => setMessage(e.target.value)} className="rounded border border-slate-400 px-3 py-2" placeholder="Descreva detalhes que comprovem que o objeto é seu..." />
-            <button className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800">Enviar mensagem</button>
+            <textarea id="msg" required rows={3} value={message} onChange={(e) => setMessage(e.target.value)} className="rounded border border-neutral-400 px-3 py-2" placeholder="Descreva detalhes que comprovem que o objeto é seu..." />
+            <button className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">Enviar mensagem</button>
           </form>
         )}
-        <Link to="/" className="text-sm text-blue-700 underline">← Voltar para a lista</Link>
+        <Link to="/objetos" className="text-sm text-ufop-600 underline">← Voltar para os objetos</Link>
       </div>
     </article>
   );

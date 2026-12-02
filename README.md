@@ -53,3 +53,22 @@ frontend/
 | GET | /api/conversations | Conversas do usuário |
 | GET | /api/conversations/:id | Mensagens (marca como lidas) |
 | POST | /api/conversations/:id/messages | Envia mensagem |
+| GET | /api/account | Dados e atividade da conta |
+| DELETE | /api/account | Exclui a conta (exige senha) |
+
+## Qualidade de código
+
+```bash
+npm run lint       # oxlint: correção, hooks do React e acessibilidade (jsx-a11y)
+npm test           # testes do backend e do frontend
+npm run check      # lint + testes + build
+```
+
+- **Lint:** [oxlint](https://oxc.rs/docs/guide/usage/linter), configurado em `.oxlintrc.json`.
+- **Testes da API** (`backend/tests`): Vitest + Supertest, num banco SQLite próprio
+  (`backend/prisma/test.db`, recriado a cada execução). Cobrem cadastro e login,
+  publicações, busca, upload, permissões, mensagens e exclusão de conta.
+- **Testes do frontend** (`frontend/tests`): Vitest + Testing Library, buscando os
+  elementos como um leitor de tela faria (por papel e rótulo acessível).
+- **CI:** o GitHub Actions (`.github/workflows/ci.yml`) roda lint, testes e build a cada
+  push na `main` e em pull requests.

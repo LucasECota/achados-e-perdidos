@@ -11,4 +11,9 @@ export default defineConfig({
       '/uploads': 'http://localhost:3333',
     },
   },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./tests/setup.js'],
+    css: false,
+  },
 });

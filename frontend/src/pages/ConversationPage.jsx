@@ -12,7 +12,7 @@ const POLL_MS = 5000;
 export default function ConversationPage() {
   const { id } = useParams();
   const { user } = useAuth();
-  const { data, error, loading, reload } = useAsync(() => conversationsApi.get(id), [id]);
+  const { data, error, loading, reload } = useAsync(() => conversationsApi.get(id), id);
   const [text, setText] = useState('');
   const endRef = useRef(null);
 
@@ -22,7 +22,10 @@ export default function ConversationPage() {
     return () => clearInterval(timer);
   }, [reload]);
 
-  useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [data?.messages.length]);
+  const messageCount = data?.messages.length ?? 0;
+  useEffect(() => {
+    if (messageCount > 0) endRef.current?.scrollIntoView({ block: 'end' });
+  }, [messageCount]);
 
   if (loading && !data) return <Loading />;
   if (error) return <Alert>{error.message}</Alert>;
@@ -40,18 +43,18 @@ export default function ConversationPage() {
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4">
       <header>
-        <Link to="/mensagens" className="text-sm text-blue-700 underline">← Todas as conversas</Link>
+        <Link to="/mensagens" className="text-sm text-ufop-600 underline">← Todas as conversas</Link>
         <h1 className="text-xl font-bold">Conversa com {other.name}</h1>
-        <p className="text-sm text-slate-600">Sobre: <Link to={`/objetos/${data.item.id}`} className="underline">{data.item.title}</Link></p>
+        <p className="text-sm text-neutral-600">Sobre: <Link to={`/objetos/${data.item.id}`} className="underline">{data.item.title}</Link></p>
       </header>
       <ol aria-label="Mensagens" aria-live="polite" className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-lg bg-white p-4 shadow-sm">
         {data.messages.map((m) => {
           const mine = m.senderId === user.id;
           return (
-            <li key={m.id} className={`max-w-[80%] rounded-lg px-3 py-2 ${mine ? 'self-end bg-blue-700 text-white' : 'self-start bg-slate-100'}`}>
+            <li key={m.id} className={`max-w-[80%] rounded-lg px-3 py-2 ${mine ? 'self-end bg-ufop-600 text-white' : 'self-start bg-neutral-100'}`}>
               <span className="sr-only">{mine ? 'Você' : other.name}: </span>
               <p className="whitespace-pre-line">{m.content}</p>
-              <time dateTime={m.createdAt} className={`block text-xs ${mine ? 'text-blue-100' : 'text-slate-500'}`}>{formatDateTime(m.createdAt)}</time>
+              <time dateTime={m.createdAt} className={`block text-xs ${mine ? 'text-ufop-100' : 'text-neutral-500'}`}>{formatDateTime(m.createdAt)}</time>
             </li>
           );
         })}
@@ -59,8 +62,8 @@ export default function ConversationPage() {
       </ol>
       <form onSubmit={send} className="flex gap-2">
         <label htmlFor="new-msg" className="sr-only">Nova mensagem</label>
-        <input id="new-msg" value={text} onChange={(e) => setText(e.target.value)} placeholder="Escreva uma mensagem..." className="flex-1 rounded border border-slate-400 px-3 py-2" />
-        <button className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800">Enviar</button>
+        <input id="new-msg" value={text} onChange={(e) => setText(e.target.value)} placeholder="Escreva uma mensagem..." className="flex-1 rounded border border-neutral-400 px-3 py-2" />
+        <button className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">Enviar</button>
       </form>
     </section>
   );

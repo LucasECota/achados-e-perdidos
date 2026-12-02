@@ -32,18 +32,18 @@ export default function RegisterPage() {
   const set = (f) => (e) => setForm({ ...form, [f]: e.target.value });
 
   return (
-    <section className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-sm">
+    <section className="mx-auto max-w-md rounded-lg border-t-4 border-ufop-600 bg-white p-6 shadow-sm">
       <h1 className="mb-4 text-2xl font-bold">Criar conta</h1>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         {error && !error.details && <Alert>{error.message}</Alert>}
         <FormField label="Nome" autoComplete="name" required value={form.name} onChange={set('name')} error={fieldErrors.name} />
         <FormField label="Email institucional" type="email" autoComplete="email" required hint="Use seu email da universidade (ex.: nome@aluno.ufop.edu.br)" value={form.email} onChange={set('email')} error={fieldErrors.email} />
         <FormField label="Senha" type="password" autoComplete="new-password" required hint="Mínimo de 6 caracteres" value={form.password} onChange={set('password')} error={fieldErrors.password} />
-        <button disabled={submitting} className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 disabled:opacity-60">
+        <button disabled={submitting} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700 disabled:opacity-60">
           {submitting ? 'Criando conta...' : 'Criar conta'}
         </button>
       </form>
-      <p className="mt-4 text-sm">Já tem conta? <Link to="/login" className="text-blue-700 underline">Entrar</Link></p>
+      <p className="mt-4 text-sm">Já tem conta? <Link to="/login" className="text-ufop-600 underline">Entrar</Link></p>
     </section>
   );
 }

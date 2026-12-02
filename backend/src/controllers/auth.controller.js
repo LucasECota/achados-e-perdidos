@@ -1,4 +1,4 @@
-import bcrypt from 'bcryptjs';
+import { compare, hash } from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
@@ -34,7 +34,7 @@ export async function register(req, res) {
     throw new HttpError(409, 'Este email já está cadastrado');
   }
   const user = await prisma.user.create({
-    data: { name, email, passwordHash: await bcrypt.hash(password, 10) },
+    data: { name, email, passwordHash: await hash(password, 10) },
   });
   res.status(201).json({ user: publicUser(user), token: signToken(user) });
 }
@@ -42,7 +42,7 @@ export async function register(req, res) {
 export async function login(req, res) {
   const { email, password } = req.body;
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+  if (!user || !(await compare(password, user.passwordHash))) {
     throw new HttpError(401, 'Email ou senha incorretos');
   }
   res.json({ user: publicUser(user), token: signToken(user) });

@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { HttpError } from '../utils/HttpError.js';
 
-export const UPLOAD_DIR = path.resolve(import.meta.dirname, '../../uploads');
+export const UPLOAD_DIR = process.env.UPLOAD_DIR ?? path.resolve(import.meta.dirname, '../../uploads');
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
 
 export const upload = multer({

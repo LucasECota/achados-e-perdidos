@@ -7,12 +7,12 @@ export default function FormField({ label, error, as: Component = 'input', hint,
   return (
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="text-sm font-medium">{label}</label>
-      {hint && <p id={`${id}-hint`} className="text-xs text-slate-600">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="text-xs text-neutral-600">{hint}</p>}
       <Component
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
-        className="rounded border border-slate-400 bg-white px-3 py-2 aria-invalid:border-red-600"
+        className="rounded border border-neutral-400 bg-white px-3 py-2 aria-invalid:border-red-600"
         {...props}
       >
         {children}

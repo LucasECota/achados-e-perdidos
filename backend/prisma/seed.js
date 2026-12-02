@@ -1,10 +1,10 @@
-import bcrypt from 'bcryptjs';
+import { hash } from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const passwordHash = await bcrypt.hash('123456', 10);
+  const passwordHash = await hash('123456', 10);
   const ana = await prisma.user.upsert({
     where: { email: 'ana@aluno.ufop.edu.br' },
     update: {},

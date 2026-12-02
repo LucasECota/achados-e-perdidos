@@ -1,3 +1,4 @@
+/** <output> tem papel implícito de "status": leitores de tela anunciam o texto. */
 export default function Loading({ label = 'Carregando...' }) {
-  return <p role="status" className="py-8 text-center text-slate-600">{label}</p>;
+  return <output className="block py-8 text-center text-neutral-600">{label}</output>;
 }

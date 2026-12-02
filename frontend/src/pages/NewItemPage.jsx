@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { itemsApi } from '../api/services.js';
 import FormField from '../components/FormField.jsx';
 import Alert from '../components/Alert.jsx';
@@ -10,7 +10,8 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function NewItemPage() {
   const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
-  const [type, setType] = useState('LOST');
+  const [params] = useSearchParams();
+  const [type, setType] = useState(params.get('tipo') === 'FOUND' ? 'FOUND' : 'LOST');
   const [preview, setPreview] = useState(null);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -47,7 +48,7 @@ export default function NewItemPage() {
           <legend className="mb-1 text-sm font-medium">O que aconteceu?</legend>
           <div className="flex gap-3">
             {[['LOST', 'Perdi um objeto'], ['FOUND', 'Encontrei um objeto']].map(([value, label]) => (
-              <label key={value} className="flex cursor-pointer items-center gap-2 rounded border border-slate-400 px-4 py-2 has-checked:border-blue-700 has-checked:bg-blue-50">
+              <label key={value} className="flex cursor-pointer items-center gap-2 rounded border border-neutral-400 px-4 py-2 has-checked:border-ufop-600 has-checked:bg-ufop-50">
                 <input type="radio" name="type" value={value} checked={type === value} onChange={() => setType(value)} />
                 {label}
               </label>
@@ -75,7 +76,7 @@ export default function NewItemPage() {
         />
         {preview && <img src={preview} alt="Pré-visualização da foto" className="max-h-60 rounded object-contain" />}
 
-        <button disabled={submitting} className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 disabled:opacity-60">
+        <button disabled={submitting} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700 disabled:opacity-60">
           {submitting ? 'Publicando...' : 'Publicar'}
         </button>
       </form>

@@ -9,7 +9,7 @@ import { formatDateTime } from '../utils/format.js';
 
 export default function ConversationsPage() {
   const { user } = useAuth();
-  const { data, error, loading } = useAsync(() => conversationsApi.list(), []);
+  const { data, error, loading } = useAsync(() => conversationsApi.list());
 
   if (loading) return <Loading />;
   if (error) return <Alert>{error.message}</Alert>;
@@ -17,20 +17,20 @@ export default function ConversationsPage() {
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4">
       <h1 className="text-2xl font-bold">Mensagens</h1>
-      {!data.length && <p className="text-slate-600">Nenhuma conversa ainda.</p>}
+      {!data.length && <p className="text-neutral-600">Nenhuma conversa ainda.</p>}
       <ul className="flex flex-col divide-y rounded-lg bg-white shadow-sm">
         {data.map((c) => {
           const other = c.requester.id === user.id ? c.item.author : c.requester;
           return (
             <li key={c.id}>
-              <Link to={`/mensagens/${c.id}`} className="flex items-center gap-3 p-4 hover:bg-slate-50">
+              <Link to={`/mensagens/${c.id}`} className="flex items-center gap-3 p-4 hover:bg-neutral-50">
                 <div className="flex-1">
                   <p className="flex items-center gap-2 font-semibold"><TypeBadge type={c.item.type} /> {c.item.title}</p>
-                  <p className="text-sm text-slate-600">com {other.name}{c.lastMessage && ` · ${formatDateTime(c.lastMessage.createdAt)}`}</p>
-                  {c.lastMessage && <p className="line-clamp-1 text-sm text-slate-700">{c.lastMessage.content}</p>}
+                  <p className="text-sm text-neutral-600">com {other.name}{c.lastMessage && ` · ${formatDateTime(c.lastMessage.createdAt)}`}</p>
+                  {c.lastMessage && <p className="line-clamp-1 text-sm text-neutral-700">{c.lastMessage.content}</p>}
                 </div>
                 {c.unreadCount > 0 && (
-                  <span className="rounded-full bg-blue-700 px-2 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-ufop-600 px-2 py-0.5 text-xs font-bold text-white">
                     {c.unreadCount}<span className="sr-only"> não lidas</span>
                   </span>
                 )}

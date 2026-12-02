@@ -1,22 +1,36 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-/** Executa uma função assíncrona e expõe { data, error, loading, reload }. */
-export function useAsync(fn, deps = []) {
-  const [state, setState] = useState({ data: null, error: null, loading: true });
+/**
+ * Executa uma função assíncrona e expõe { data, error, loading, reload }.
+ *
+ * `key` identifica a requisição: quando muda (ex.: id da rota, filtros),
+ * a função roda de novo. `loading` é derivado da chave, sem setState
+ * síncrono dentro do efeito. Os dados anteriores continuam visíveis
+ * enquanto a nova requisição não termina (útil para polling).
+ */
+export function useAsync(fn, key = '') {
+  // Guarda sempre a versão mais recente da função sem precisar dela nas dependências
+  const fnRef = useRef(fn);
+  useLayoutEffect(() => {
+    fnRef.current = fn;
+  });
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const run = useCallback(fn, deps);
-
-  const reload = useCallback(() => {
-    setState((s) => ({ ...s, loading: true, error: null }));
-    return run()
-      .then((data) => setState({ data, error: null, loading: false }))
-      .catch((error) => setState({ data: null, error, loading: false }));
-  }, [run]);
+  const [version, setVersion] = useState(0);
+  const requestKey = `${key}#${version}`;
+  const [result, setResult] = useState({ key: null, data: null, error: null });
 
   useEffect(() => {
-    reload();
-  }, [reload]);
+    let active = true;
+    fnRef.current().then(
+      (data) => active && setResult({ key: requestKey, data, error: null }),
+      (error) => active && setResult({ key: requestKey, data: null, error }),
+    );
+    return () => {
+      active = false;
+    };
+  }, [requestKey]);
 
-  return { ...state, reload };
+  const reload = useCallback(() => setVersion((v) => v + 1), []);
+
+  return { data: result.data, error: result.error, loading: result.key !== requestKey, reload };
 }

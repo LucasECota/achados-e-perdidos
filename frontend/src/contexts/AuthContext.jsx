@@ -16,7 +16,7 @@ export function AuthProvider({ children }) {
   // Restaura a sessão ao abrir a página
   useEffect(() => {
     if (!tokenStorage.get()) return;
-    authApi.me().then(({ user }) => setUser(user)).catch(logout).finally(() => setLoading(false));
+    authApi.me().then((res) => setUser(res.user)).catch(logout).finally(() => setLoading(false));
   }, [logout]);
 
   useEffect(() => {
@@ -24,9 +24,9 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('auth:unauthorized', logout);
   }, [logout]);
 
-  const handleAuth = ({ user, token }) => {
+  const handleAuth = ({ user: loggedUser, token }) => {
     tokenStorage.set(token);
-    setUser(user);
+    setUser(loggedUser);
   };
 
   const value = {
