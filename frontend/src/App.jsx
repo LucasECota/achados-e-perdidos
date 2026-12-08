@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage.jsx';
 import ItemsPage from './pages/ItemsPage.jsx';
 import ItemDetailPage from './pages/ItemDetailPage.jsx';
 import NewItemPage from './pages/NewItemPage.jsx';
+import EditItemPage from './pages/EditItemPage.jsx';
 import MyItemsPage from './pages/MyItemsPage.jsx';
 import ConversationsPage from './pages/ConversationsPage.jsx';
 import ConversationPage from './pages/ConversationPage.jsx';
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/objetos" element={<ItemsPage />} />
           <Route path="/objetos/novo" element={<NewItemPage />} />
           <Route path="/objetos/:id" element={<ItemDetailPage />} />
+          <Route path="/objetos/:id/editar" element={<EditItemPage />} />
           <Route path="/minhas-publicacoes" element={<MyItemsPage />} />
           <Route path="/mensagens" element={<ConversationsPage />} />
           <Route path="/mensagens/:id" element={<ConversationPage />} />

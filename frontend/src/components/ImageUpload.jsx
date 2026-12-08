@@ -14,7 +14,7 @@ const formatSize = (bytes) =>
  * Como o input não usa display:none, ele segue acessível pelo teclado (Tab + Enter/Espaço)
  * e por leitores de tela.
  */
-export default function ImageUpload({ name = 'image', label = 'Foto (opcional)', error: serverError }) {
+export default function ImageUpload({ name = 'image', label = 'Foto (opcional)', currentUrl, error: serverError }) {
   const id = useId();
   const inputRef = useRef(null);
   const [file, setFile] = useState(null);
@@ -77,15 +77,19 @@ export default function ImageUpload({ name = 'image', label = 'Foto (opcional)',
             <path d="M7 9l5-5 5 5" />
             <path d="M12 4v12" />
           </svg>
-          {file ? 'Trocar foto' : 'Escolher foto'}
+          {file || currentUrl ? 'Trocar foto' : 'Escolher foto'}
         </label>
 
         <span className="max-w-full min-w-0 truncate text-sm text-neutral-700" aria-live="polite">
-          {file ? `${file.name} (${formatSize(file.size)})` : 'Nenhuma foto selecionada'}
+          {file ? `${file.name} (${formatSize(file.size)})` : currentUrl ? 'Mantendo a foto atual' : 'Nenhuma foto selecionada'}
         </span>
       </div>
 
       {error && <p id={`${id}-error`} className="text-sm text-red-700">{error}</p>}
+
+      {!preview && currentUrl && (
+        <img src={currentUrl} alt="Foto atual da publicação" className="mt-2 max-h-60 self-start rounded border border-neutral-200 object-contain" />
+      )}
 
       {preview && (
         <div className="mt-2 flex flex-col items-start gap-2">
@@ -95,7 +99,7 @@ export default function ImageUpload({ name = 'image', label = 'Foto (opcional)',
             onClick={clear}
             className="rounded border border-neutral-400 px-3 py-1 text-sm font-medium hover:bg-neutral-100"
           >
-            Remover foto
+            {currentUrl ? 'Voltar para a foto atual' : 'Remover foto'}
           </button>
         </div>
       )}

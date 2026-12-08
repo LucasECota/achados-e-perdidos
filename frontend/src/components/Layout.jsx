@@ -65,26 +65,29 @@ export default function Layout() {
                 </button>
               </div>
             )}
-            {user && (
+          </div>
+        </div>
+
+        {/* Barra de menu cinza escuro */}
+        <nav aria-label="Principal" className="bg-ufop-nav">
+          {/* Celular: botão na barra cinza, à esquerda, onde fica o menu no computador */}
+          {user && (
+            <div className="px-4 py-2 md:hidden">
               <button
                 id="botao-menu"
                 type="button"
                 aria-expanded={menuOpen}
                 aria-controls="menu-principal"
                 onClick={() => setOpenAt(menuOpen ? null : location.key)}
-                className="ml-auto flex min-h-11 shrink-0 items-center gap-2 rounded border border-white/60 px-3 text-sm font-medium text-white hover:bg-ufop-700 md:hidden"
+                className="flex min-h-11 items-center gap-2 rounded border border-white/60 px-3 text-sm font-medium text-white hover:bg-ufop-line"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
                 </svg>
                 {menuOpen ? 'Fechar' : 'Menu'}
               </button>
-            )}
-          </div>
-        </div>
-
-        {/* Barra de menu cinza escuro */}
-        <nav aria-label="Principal" className="bg-ufop-nav">
+            </div>
+          )}
           <ul
             id="menu-principal"
             className={`mx-auto max-w-6xl md:flex md:flex-wrap md:px-4 ${

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import FormField from '../src/components/FormField.jsx';
 
 describe('FormField', () => {
@@ -29,5 +29,24 @@ describe('FormField', () => {
       </FormField>,
     );
     expect(screen.getByLabelText('Categoria')).toHaveValue('Chaves');
+  });
+});
+
+describe('FormField de senha', () => {
+  it('o olho mostra e volta a esconder a senha', () => {
+    render(<FormField label="Senha" type="password" defaultValue="segredo1" />);
+    const input = screen.getByLabelText('Senha');
+    expect(input).toHaveAttribute('type', 'password');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar senha' }));
+    expect(input).toHaveAttribute('type', 'text');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar senha' }));
+    expect(input).toHaveAttribute('type', 'password');
+  });
+
+  it('campos comuns não têm o botão', () => {
+    render(<FormField label="Nome" />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });

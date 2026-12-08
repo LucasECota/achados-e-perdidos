@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { itemsApi } from '../api/services.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
@@ -9,13 +9,18 @@ import BackLink from '../components/BackLink.jsx';
 import { StatusBadge, TypeBadge } from '../components/Badge.jsx';
 import { formatDate } from '../utils/format.js';
 
-function TrashIcon() {
+function Icon({ path }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={path} />
     </svg>
   );
 }
+
+const CheckIcon = () => <Icon path="M5 12.5l4.5 4.5L19 7.5" />;
+const ReopenIcon = () => <Icon path="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" />;
+const PencilIcon = () => <Icon path="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" />;
+const TrashIcon = () => <Icon path="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />;
 
 export default function ItemDetailPage() {
   const { id } = useParams();
@@ -98,17 +103,21 @@ export default function ItemDetailPage() {
         {actionError && <Alert>{actionError}</Alert>}
 
         {isAuthor ? (
-          // "Excluir" fica longe da ação principal para evitar clique por engano
-          <div className="mt-auto flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <button onClick={toggleStatus} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">
+          // Ação principal em destaque; "Editar" e "Excluir" embaixo, em lados opostos
+          <div className="mt-auto grid grid-cols-2 gap-3">
+            <button type="button" onClick={toggleStatus} className="col-span-2 inline-flex items-center justify-center gap-2 rounded bg-ufop-600 px-4 py-2.5 font-medium text-white hover:bg-ufop-700">
+              {item.status === 'OPEN' ? <CheckIcon /> : <ReopenIcon />}
               {item.status === 'OPEN' ? 'Marcar como resolvido' : 'Reabrir publicação'}
             </button>
-            <div className="flex flex-col border-t border-neutral-200 pt-4 sm:border-0 sm:pt-0">
-              <button type="button" onClick={openDialog} className="inline-flex items-center justify-center gap-2 rounded border border-red-700 px-4 py-2 font-medium text-red-700 hover:bg-red-50">
-                <TrashIcon />
-                Excluir
-              </button>
-            </div>
+            {/* replace: depois de salvar, "Voltar" não passa de novo pela edição */}
+            <Link to={`/objetos/${item.id}/editar`} replace className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-neutral-400 px-4 py-2 font-medium hover:bg-neutral-100">
+              <PencilIcon />
+              Editar
+            </Link>
+            <button type="button" onClick={openDialog} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-red-700 px-4 py-2 font-medium text-red-700 hover:bg-red-50">
+              <TrashIcon />
+              Excluir
+            </button>
           </div>
         ) : item.status === 'OPEN' && (
           <form onSubmit={contact} className="mt-auto flex flex-col gap-2">

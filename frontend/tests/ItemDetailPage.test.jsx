@@ -12,9 +12,6 @@ const item = {
   category: 'Documentos', location: 'Biblioteca', date: '2026-12-01', author: { id: 1, name: 'Ana' },
 };
 
-function showModal() { this.open = true; }
-function close() { this.open = false; }
-
 function Destination() {
   return <p>lista: {useLocation().state?.message}</p>;
 }
@@ -33,9 +30,6 @@ const openDialog = async () => {
 
 describe('Excluir publicação', () => {
   beforeEach(() => {
-    // O jsdom não abre <dialog> sozinho
-    HTMLDialogElement.prototype.showModal = showModal;
-    HTMLDialogElement.prototype.close = close;
     api.get.mockResolvedValue(item);
     api.remove.mockReset().mockResolvedValue(null);
   });

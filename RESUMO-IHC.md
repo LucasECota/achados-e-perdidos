@@ -38,17 +38,17 @@
 | Feedback | O sistema responde à ação | "Publicando...", prévia da foto, "Publicação criada com sucesso!" |
 | Mapeamento | Controle e resultado combinam | Minhas mensagens à direita, as da outra pessoa à esquerda |
 | Restrição | Impede ações inválidas | Data futura bloqueada, só e-mail da UFOP |
-| Consistência | Coisas iguais funcionam igual | Mesmas cores, botões e cards em todas as telas |
+| Consistência | Coisas iguais funcionam igual | Mesmas cores, botões e cards; publicar e editar usam o mesmo formulário |
 
 ### Heurísticas de Nielsen
 
 | Heurística | Explicação | No site |
 |---|---|---|
 | 1. Visibilidade do status | Informar o que está acontecendo | Página atual destacada no menu, "Carregando..." |
-| 2. Mundo real | Falar a língua do usuário | "Perdi algo", "Achei algo", ícone de lixeira para excluir |
-| 3. Controle e liberdade | Permitir voltar ou desistir | "Voltar", "Cancelar", "Limpar filtros", "Reabrir publicação" |
+| 2. Mundo real | Falar a língua do usuário | "Perdi algo", "Achei algo", ícones de check (resolver), lápis (editar) e lixeira (excluir) |
+| 3. Controle e liberdade | Permitir voltar ou desistir | "Voltar", "Cancelar", "Limpar filtros", "Reabrir publicação", editar a publicação |
 | 4. Consistência e padrões | Seguir um padrão | Vinho para ação principal, vermelho para excluir |
-| 5. Prevenção de erros | Evitar o erro antes que ocorra | "Confirmar senha", confirmação antes de excluir, "Excluir" separado da ação principal |
+| 5. Prevenção de erros | Evitar o erro antes que ocorra | "Confirmar senha", confirmação antes de excluir, "Excluir" separado da ação principal, aviso "Sair sem salvar?", olho para conferir a senha |
 | 6. Reconhecer em vez de lembrar | Mostrar as opções | Lista de categorias, exemplos dentro dos campos |
 | 7. Flexibilidade e eficiência | Ter caminhos mais rápidos | "Perdi algo" já abre o formulário marcado |
 | 8. Estética minimalista | Mostrar só o necessário | Só 3 publicações recentes no Início |
@@ -93,4 +93,4 @@
 | Não depender só da cor | Ajuda quem é daltônico | Selos com cor **e** texto |
 | Navegação por teclado | Usar sem mouse | Foco sempre visível |
 | Leitor de tela | Usar sem enxergar a tela | Rótulos nos campos, texto alternativo nas fotos |
-| Design responsivo | Adaptar à tela | Botão "☰ Menu" e uma coluna no celular |
+| Design responsivo | Adaptar à tela | Botão "☰ Menu" na barra cinza e uma coluna no celular |
