@@ -61,7 +61,7 @@ export default function AccountPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <h1 className="text-2xl font-bold">Minha conta</h1>
 
-      <section aria-labelledby="dados" className="rounded-lg border-t-4 border-ufop-600 bg-white p-6 shadow-sm">
+      <section aria-labelledby="dados" className="rounded-lg border-t-4 border-ufop-600 bg-white p-4 shadow-sm sm:p-6">
         <h2 id="dados" className="mb-4 text-lg font-bold">Meus dados</h2>
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
           <dt className="font-medium text-neutral-600">Nome</dt>
@@ -73,7 +73,7 @@ export default function AccountPage() {
         </dl>
       </section>
 
-      <section aria-labelledby="atividade" className="rounded-lg bg-white p-6 shadow-sm">
+      <section aria-labelledby="atividade" className="rounded-lg bg-white p-4 shadow-sm sm:p-6">
         <h2 id="atividade" className="mb-4 text-lg font-bold">Minha atividade</h2>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat label="Objetos perdidos" value={account.stats.lost} />
@@ -83,7 +83,7 @@ export default function AccountPage() {
         </dl>
       </section>
 
-      <section aria-labelledby="excluir" className="rounded-lg border border-red-300 bg-white p-6 shadow-sm">
+      <section aria-labelledby="excluir" className="rounded-lg border border-red-300 bg-white p-4 shadow-sm sm:p-6">
         <h2 id="excluir" className="text-lg font-bold text-red-800">Excluir conta</h2>
         <p className="mt-1 text-neutral-700">
           Suas publicações, conversas e mensagens serão apagadas permanentemente. Essa ação não pode ser desfeita.
@@ -101,7 +101,7 @@ export default function AccountPage() {
       <dialog
         ref={dialogRef}
         aria-labelledby="dialog-titulo"
-        className="m-auto w-full max-w-md rounded-lg p-0 shadow-xl backdrop:bg-black/50"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg p-0 shadow-xl backdrop:bg-black/50"
       >
         <form onSubmit={confirmDelete} className="flex flex-col gap-4 p-6" noValidate>
           <h2 id="dialog-titulo" className="text-lg font-bold text-red-800">Tem certeza?</h2>

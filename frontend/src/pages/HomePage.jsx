@@ -19,7 +19,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-10">
       {/* Destaque: busca e ações principais */}
-      <section aria-labelledby="titulo-busca" className="rounded-lg border-t-4 border-ufop-600 bg-white p-6 shadow-sm sm:p-10">
+      <section aria-labelledby="titulo-busca" className="rounded-lg border-t-4 border-ufop-600 bg-white p-4 shadow-sm sm:p-10">
         <h1 id="titulo-busca" className="text-2xl font-bold sm:text-3xl">O que você está procurando?</h1>
 
         <p className="mt-1 text-neutral-600">
@@ -36,7 +36,7 @@ export default function HomePage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Ex.: carteira, chave, garrafa azul"
-              className="flex-1 rounded border border-neutral-400 px-4 py-3 text-lg"
+              className="min-w-0 rounded border border-neutral-400 px-4 py-3 text-lg sm:flex-1"
             />
             <button className="rounded bg-ufop-600 px-6 py-3 text-lg font-medium text-white hover:bg-ufop-700">Buscar</button>
           </form>

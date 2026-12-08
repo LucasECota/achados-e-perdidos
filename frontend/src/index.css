@@ -42,6 +42,19 @@
   opacity: 1;
 }
 
+/* Telas pequenas */
+body {
+  overflow-wrap: break-word; /* palavras e e-mails longos não estouram a tela */
+}
+@media (width < 48rem) {
+  /* Menos de 16px faz o iPhone dar zoom ao tocar no campo */
+  input, select, textarea { font-size: 1rem; }
+}
+/* Em telas de toque, botões com pelo menos 44px de altura (Lei de Fitts) */
+@media (pointer: coarse) {
+  button, select, input:not([type="radio"], [type="checkbox"]) { min-height: 2.75rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

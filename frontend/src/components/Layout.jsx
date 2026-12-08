@@ -1,15 +1,29 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import Logo from './Logo.jsx';
 
+// No celular o item ativo é marcado na lateral; no computador, embaixo
 const navLinkClass = ({ isActive }) =>
-  `block px-4 py-3 text-sm font-medium text-white border-b-4 ${
+  `block px-4 py-3 text-base font-medium text-white border-l-4 md:border-l-0 md:border-b-4 md:text-sm ${
     isActive ? 'border-ufop-600 bg-ufop-line/40' : 'border-transparent hover:bg-ufop-line'
   }`;
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  // O menu do celular fica aberto só na página em que foi aberto:
+  // ao navegar, a chave da página muda e ele fecha sozinho
+  const location = useLocation();
+  const [openAt, setOpenAt] = useState(null);
+  const menuOpen = openAt === location.key;
+
+  const handleKeyDown = (e) => {
+    if (e.key !== 'Escape' || !menuOpen) return;
+    setOpenAt(null);
+    document.getElementById('botao-menu').focus();
+  };
 
   const handleLogout = () => {
     logout();
@@ -25,19 +39,20 @@ export default function Layout() {
         Pular para o conteúdo
       </a>
 
-      <header className="on-dark">
+      {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- só captura o Esc do menu */}
+      <header className="on-dark" onKeyDown={handleKeyDown}>
         {/* Faixa institucional vinho, como no ufop.br */}
         <div className="bg-ufop-600">
-          <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-4">
-            <Link to="/" className="flex items-center gap-3 text-white">
-              <Logo className="h-12 w-12 shrink-0" />
+          <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-4 md:py-4">
+            <Link to="/" className="flex min-w-0 items-center gap-2 text-white md:gap-3">
+              <Logo className="h-10 w-10 shrink-0 md:h-12 md:w-12" />
               <span className="flex flex-col leading-tight">
-                <span className="text-2xl font-bold tracking-tight">Achados e Perdidos</span>
-                <span className="text-sm text-ufop-100">Universidade Federal de Ouro Preto</span>
+                <span className="text-lg font-bold tracking-tight md:text-2xl">Achados e Perdidos</span>
+                <span className="text-xs text-ufop-100 md:text-sm">Universidade Federal de Ouro Preto</span>
               </span>
             </Link>
             {user && (
-              <div className="ml-auto hidden items-center gap-3 text-sm text-white sm:flex">
+              <div className="ml-auto hidden items-center gap-3 text-sm text-white md:flex">
                 <Link to="/minha-conta" className="hover:underline">
                   Olá, <strong>{user.name.split(' ')[0]}</strong>
                 </Link>
@@ -50,12 +65,33 @@ export default function Layout() {
                 </button>
               </div>
             )}
+            {user && (
+              <button
+                id="botao-menu"
+                type="button"
+                aria-expanded={menuOpen}
+                aria-controls="menu-principal"
+                onClick={() => setOpenAt(menuOpen ? null : location.key)}
+                className="ml-auto flex min-h-11 shrink-0 items-center gap-2 rounded border border-white/60 px-3 text-sm font-medium text-white hover:bg-ufop-700 md:hidden"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+                </svg>
+                {menuOpen ? 'Fechar' : 'Menu'}
+              </button>
+            )}
           </div>
         </div>
 
         {/* Barra de menu cinza escuro */}
         <nav aria-label="Principal" className="bg-ufop-nav">
-          <ul className="mx-auto flex max-w-6xl flex-wrap px-4">
+          <ul
+            id="menu-principal"
+            className={`mx-auto max-w-6xl md:flex md:flex-wrap md:px-4 ${
+              // Sem login são só dois links: não precisam ficar escondidos
+              user ? (menuOpen ? 'flex flex-col' : 'hidden') : 'flex px-4'
+            }`}
+          >
             {user ? (
               <>
                 <li><NavLink to="/" end className={navLinkClass}>Início</NavLink></li>
@@ -65,8 +101,8 @@ export default function Layout() {
                 <li><NavLink to="/minhas-publicacoes" className={navLinkClass}>Minhas publicações</NavLink></li>
                 <li><NavLink to="/mensagens" className={navLinkClass}>Mensagens</NavLink></li>
                 <li><NavLink to="/minha-conta" className={navLinkClass}>Minha conta</NavLink></li>
-                <li className="sm:hidden">
-                  <button type="button" onClick={handleLogout} className="px-4 py-3 text-sm font-medium text-white">
+                <li className="border-t border-ufop-line md:hidden">
+                  <button type="button" onClick={handleLogout} className="w-full px-5 py-3 text-left text-base font-medium text-white hover:bg-ufop-line">
                     Sair
                   </button>
                 </li>
@@ -81,7 +117,7 @@ export default function Layout() {
         </nav>
       </header>
 
-      <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 md:py-8">
         <Outlet />
       </main>
 

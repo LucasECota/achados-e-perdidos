@@ -40,7 +40,7 @@ export default function RegisterPage() {
   const set = (f) => (e) => setForm({ ...form, [f]: e.target.value });
 
   return (
-    <section className="mx-auto max-w-md rounded-lg border-t-4 border-ufop-600 bg-white p-6 shadow-sm">
+    <section className="mx-auto max-w-md rounded-lg border-t-4 border-ufop-600 bg-white p-4 shadow-sm sm:p-6">
       <h1 className="mb-4 text-2xl font-bold">Criar conta</h1>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         {error && !error.details && <Alert>{error.message}</Alert>}

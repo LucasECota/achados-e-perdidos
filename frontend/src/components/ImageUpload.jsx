@@ -80,7 +80,7 @@ export default function ImageUpload({ name = 'image', label = 'Foto (opcional)',
           {file ? 'Trocar foto' : 'Escolher foto'}
         </label>
 
-        <span className="min-w-0 truncate text-sm text-neutral-700" aria-live="polite">
+        <span className="max-w-full min-w-0 truncate text-sm text-neutral-700" aria-live="polite">
           {file ? `${file.name} (${formatSize(file.size)})` : 'Nenhuma foto selecionada'}
         </span>
       </div>

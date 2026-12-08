@@ -38,16 +38,16 @@ export default function NewItemPage() {
   const isLost = type === 'LOST';
 
   return (
-    <section className="mx-auto max-w-2xl rounded-lg bg-white p-6 shadow-sm">
+    <section className="mx-auto max-w-2xl rounded-lg bg-white p-4 shadow-sm sm:p-6">
       <h1 className="mb-4 text-2xl font-bold">Publicar objeto</h1>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         {error && !error.details && <Alert>{error.message}</Alert>}
 
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-sm font-medium">O que aconteceu?</legend>
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
             {[['LOST', 'Perdi um objeto'], ['FOUND', 'Encontrei um objeto']].map(([value, label]) => (
-              <label key={value} className="flex cursor-pointer items-center gap-2 rounded border border-neutral-400 px-4 py-2 has-checked:border-ufop-600 has-checked:bg-ufop-50">
+              <label key={value} className="flex cursor-pointer items-center gap-2 rounded border border-neutral-400 px-4 py-3 sm:py-2 has-checked:border-ufop-600 has-checked:bg-ufop-50">
                 <input type="radio" name="type" value={value} checked={type === value} onChange={() => setType(value)} />
                 {label}
               </label>

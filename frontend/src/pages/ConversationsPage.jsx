@@ -24,7 +24,7 @@ export default function ConversationsPage() {
           return (
             <li key={c.id}>
               <Link to={`/mensagens/${c.id}`} className="flex items-center gap-3 p-4 hover:bg-neutral-50">
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-2 font-semibold"><TypeBadge type={c.item.type} /> {c.item.title}</p>
                   <p className="text-sm text-neutral-600">com {other.name}{c.lastMessage && ` · ${formatDateTime(c.lastMessage.createdAt)}`}</p>
                   {c.lastMessage && <p className="line-clamp-1 text-sm text-neutral-700">{c.lastMessage.content}</p>}

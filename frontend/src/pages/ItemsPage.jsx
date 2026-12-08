@@ -33,10 +33,10 @@ export default function ItemsPage() {
           <p className="text-sm text-neutral-600" aria-live="polite">{data.total} resultado(s)</p>
           <ItemGrid items={data.items} />
           {data.totalPages > 1 && (
-            <nav aria-label="Paginação" className="flex items-center justify-center gap-4">
-              <button disabled={page <= 1} onClick={() => goTo(page - 1)} className="rounded border px-3 py-1 disabled:opacity-50">Anterior</button>
+            <nav aria-label="Paginação" className="flex flex-wrap items-center justify-center gap-3">
+              <button disabled={page <= 1} onClick={() => goTo(page - 1)} className="rounded border px-3 py-2 disabled:opacity-50">Anterior</button>
               <span>Página {page} de {data.totalPages}</span>
-              <button disabled={page >= data.totalPages} onClick={() => goTo(page + 1)} className="rounded border px-3 py-1 disabled:opacity-50">Próxima</button>
+              <button disabled={page >= data.totalPages} onClick={() => goTo(page + 1)} className="rounded border px-3 py-2 disabled:opacity-50">Próxima</button>
             </nav>
           )}
         </>

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import Layout from '../src/components/Layout.jsx';
 
@@ -56,6 +56,26 @@ describe('Layout', () => {
     renderAt('/login');
     const labels = menu().getAllByRole('link').map((a) => a.textContent);
     expect(labels).toEqual(['Entrar', 'Criar conta']);
+  });
+
+  it('o botão Menu abre e fecha o menu do celular', () => {
+    renderAt('/');
+    const button = screen.getByRole('button', { name: 'Menu' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(button).toHaveTextContent('Fechar');
+
+    fireEvent.keyDown(button, { key: 'Escape' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('o menu do celular fecha ao escolher uma página', () => {
+    renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    fireEvent.click(menu().getByRole('link', { name: 'Objetos' }));
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('tem link para pular direto ao conteúdo', () => {

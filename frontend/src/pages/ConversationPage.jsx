@@ -48,7 +48,7 @@ export default function ConversationPage() {
         <h1 className="text-xl font-bold">Conversa com {other.name}</h1>
         <p className="text-sm text-neutral-600">Sobre: <Link to={`/objetos/${data.item.id}`} className="underline">{data.item.title}</Link></p>
       </header>
-      <ol aria-label="Mensagens" aria-live="polite" className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-lg bg-white p-4 shadow-sm">
+      <ol aria-label="Mensagens" aria-live="polite" className="flex max-h-[60dvh] flex-col gap-2 overflow-y-auto rounded-lg bg-white p-3 sm:p-4 shadow-sm">
         {data.messages.map((m) => {
           const mine = m.senderId === user.id;
           return (
@@ -63,7 +63,7 @@ export default function ConversationPage() {
       </ol>
       <form onSubmit={send} className="flex gap-2">
         <label htmlFor="new-msg" className="sr-only">Nova mensagem</label>
-        <input id="new-msg" value={text} onChange={(e) => setText(e.target.value)} placeholder="Escreva uma mensagem..." className="flex-1 rounded border border-neutral-400 px-3 py-2" />
+        <input id="new-msg" value={text} onChange={(e) => setText(e.target.value)} placeholder="Escreva uma mensagem..." className="min-w-0 flex-1 rounded border border-neutral-400 px-3 py-2" />
         <button className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">Enviar</button>
       </form>
     </section>

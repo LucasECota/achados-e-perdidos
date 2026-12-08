@@ -15,12 +15,12 @@ export default function SearchFilters({ initial, onSearch }) {
   const inputClass = 'rounded border border-neutral-400 bg-white px-3 py-2';
 
   return (
-    <search><form onSubmit={submit} className="grid gap-3 rounded-lg bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
-      <label className="flex flex-col gap-1 text-sm font-medium lg:col-span-2">
+    <search><form onSubmit={submit} className="grid grid-cols-2 gap-3 rounded-lg bg-white p-4 shadow-sm lg:grid-cols-5">
+      <label className="col-span-2 flex flex-col gap-1 text-sm font-medium">
         Buscar
         <input type="search" value={filters.q} onChange={set('q')} placeholder="Nome ou palavra-chave" className={inputClass} />
       </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
         Tipo
         <select value={filters.type} onChange={set('type')} className={inputClass}>
           <option value="">Todos</option>
@@ -28,20 +28,20 @@ export default function SearchFilters({ initial, onSearch }) {
           <option value="FOUND">Encontrados</option>
         </select>
       </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
         Categoria
         <select value={filters.category} onChange={set('category')} className={inputClass}>
           <option value="">Todas</option>
           {categories.map((c) => <option key={c}>{c}</option>)}
         </select>
       </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
+      <label className="col-span-2 flex flex-col gap-1 text-sm font-medium lg:col-span-1">
         Local
         <input value={filters.location} onChange={set('location')} placeholder="Ex.: Biblioteca" className={inputClass} />
       </label>
-      <div className="flex gap-2 sm:col-span-2 lg:col-span-5">
-        <button type="submit" className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">Buscar</button>
-        <button type="button" onClick={clear} className="rounded border border-neutral-400 px-4 py-2 font-medium hover:bg-neutral-100">Limpar filtros</button>
+      <div className="col-span-2 flex gap-2 lg:col-span-5">
+        <button type="submit" className="flex-1 rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700 sm:flex-none">Buscar</button>
+        <button type="button" onClick={clear} className="flex-1 rounded border border-neutral-400 px-4 py-2 font-medium hover:bg-neutral-100 sm:flex-none">Limpar filtros</button>
       </div>
     </form></search>
   );
