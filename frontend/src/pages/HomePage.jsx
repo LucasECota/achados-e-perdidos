@@ -67,7 +67,7 @@ export default function HomePage() {
           <Link to="/objetos" className="text-sm font-medium text-ufop-600 underline">Ver todas</Link>
         </div>
         {error && <Alert>{error.message}</Alert>}
-        {loading ? <Loading /> : <ItemGrid items={data?.items} emptyMessage="Nenhuma publicação ainda." />}
+        {loading ? <Loading /> : data && <ItemGrid items={data.items} emptyMessage="Nenhuma publicação ainda." />}
       </section>
     </div>
   );

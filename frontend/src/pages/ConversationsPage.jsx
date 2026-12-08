@@ -12,7 +12,7 @@ export default function ConversationsPage() {
   const { data, error, loading } = useAsync(() => conversationsApi.list());
 
   if (loading) return <Loading />;
-  if (error) return <Alert>{error.message}</Alert>;
+  if (error && !data) return <Alert>{error.message}</Alert>;
 
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4">

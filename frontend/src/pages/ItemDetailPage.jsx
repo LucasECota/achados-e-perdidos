@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useRef, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { itemsApi } from '../api/services.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
@@ -9,41 +9,77 @@ import BackLink from '../components/BackLink.jsx';
 import { StatusBadge, TypeBadge } from '../components/Badge.jsx';
 import { formatDate } from '../utils/format.js';
 
+function TrashIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+    </svg>
+  );
+}
+
 export default function ItemDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [success, setSuccess] = useState(location.state?.message ?? null);
   const { data: item, error, loading, reload } = useAsync(() => itemsApi.get(id), id);
   const [message, setMessage] = useState('');
   const [actionError, setActionError] = useState(null);
+  const dialogRef = useRef(null);
+  const [deleteError, setDeleteError] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   if (loading && !item) return <Loading />;
-  if (error) return <Alert>{error.message}</Alert>;
+  if (error && !item) return <Alert>{error.message}</Alert>;
 
   const isAuthor = item.author.id === user.id;
 
   const contact = async (e) => {
     e.preventDefault();
+    setActionError(null);
+    setSuccess(null);
     try {
       const conversation = await itemsApi.contact(item.id, message);
-      navigate(`/mensagens/${conversation.id}`);
-    } catch (err) { setActionError(err.message); }
+      navigate(`/mensagens/${conversation.id}`, { state: { message: 'Mensagem enviada!' } });
+    } catch (err) { setActionError(`Mensagem não enviada. ${err.message}`); }
   };
 
   const toggleStatus = async () => {
-    await itemsApi.update(item.id, { status: item.status === 'OPEN' ? 'RESOLVED' : 'OPEN' });
-    reload();
+    const resolving = item.status === 'OPEN';
+    setActionError(null);
+    setSuccess(null);
+    try {
+      await itemsApi.update(item.id, { status: resolving ? 'RESOLVED' : 'OPEN' });
+      setSuccess(resolving ? 'Publicação marcada como resolvida!' : 'Publicação reaberta!');
+      reload();
+    } catch (err) {
+      setActionError(`Não foi possível alterar a situação. ${err.message}`);
+    }
+  };
+
+  const openDialog = () => {
+    setDeleteError(null);
+    dialogRef.current.showModal();
   };
 
   const remove = async () => {
-    if (!confirm('Excluir esta publicação?')) return;
-    await itemsApi.remove(item.id);
-    navigate('/minhas-publicacoes');
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await itemsApi.remove(item.id);
+      // replace: "voltar" não leva a uma publicação que não existe mais
+      navigate('/minhas-publicacoes', { replace: true, state: { message: 'Publicação excluída.' } });
+    } catch (err) {
+      setDeleteError(`Não foi possível excluir. ${err.message}`);
+      setDeleting(false);
+    }
   };
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-4">
       <BackLink fallback="/objetos" />
+      <Alert type="success">{success}</Alert>
       <article className="grid gap-4 rounded-lg bg-white p-4 shadow-sm sm:gap-6 sm:p-6 md:grid-cols-2">
       {item.imageUrl
         ? <img src={item.imageUrl} alt={`Foto: ${item.title}`} className="w-full rounded object-cover" />
@@ -62,11 +98,17 @@ export default function ItemDetailPage() {
         {actionError && <Alert>{actionError}</Alert>}
 
         {isAuthor ? (
-          <div className="mt-auto flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
+          // "Excluir" fica longe da ação principal para evitar clique por engano
+          <div className="mt-auto flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <button onClick={toggleStatus} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">
               {item.status === 'OPEN' ? 'Marcar como resolvido' : 'Reabrir publicação'}
             </button>
-            <button onClick={remove} className="rounded border border-red-700 px-4 py-2 font-medium text-red-700 hover:bg-red-50">Excluir</button>
+            <div className="flex flex-col border-t border-neutral-200 pt-4 sm:border-0 sm:pt-0">
+              <button type="button" onClick={openDialog} className="inline-flex items-center justify-center gap-2 rounded border border-red-700 px-4 py-2 font-medium text-red-700 hover:bg-red-50">
+                <TrashIcon />
+                Excluir
+              </button>
+            </div>
           </div>
         ) : item.status === 'OPEN' && (
           <form onSubmit={contact} className="mt-auto flex flex-col gap-2">
@@ -79,6 +121,28 @@ export default function ItemDetailPage() {
         )}
       </div>
       </article>
+
+      {isAuthor && (
+        <dialog ref={dialogRef} aria-labelledby="dialog-excluir" className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg p-0 shadow-xl backdrop:bg-black/50">
+          <div className="flex flex-col gap-4 p-6">
+            <h2 id="dialog-excluir" className="text-lg font-bold text-red-800">Tem certeza que quer excluir?</h2>
+            <p className="text-sm text-neutral-700">
+              A publicação <strong>{item.title}</strong> e as conversas sobre ela serão apagadas. Essa ação não pode ser desfeita.
+            </p>
+            {deleteError && <Alert>{deleteError}</Alert>}
+            <div className="flex justify-end gap-3">
+              {/* O foco começa em "Cancelar": apertar Enter sem ler não apaga nada */}
+              <button type="button" autoFocus onClick={() => dialogRef.current.close()} className="rounded border border-neutral-400 px-4 py-2 font-medium hover:bg-neutral-100">
+                Cancelar
+              </button>
+              <button type="button" onClick={remove} disabled={deleting} className="inline-flex items-center gap-2 rounded bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800 disabled:opacity-60">
+                <TrashIcon />
+                {deleting ? 'Excluindo...' : 'Sim, excluir'}
+              </button>
+            </div>
+          </div>
+        </dialog>
+      )}
     </div>
   );
 }

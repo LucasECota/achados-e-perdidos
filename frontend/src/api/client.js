@@ -23,17 +23,25 @@ export async function api(path, { body, ...options } = {}) {
   const isForm = body instanceof FormData;
   if (body && !isForm) headers['Content-Type'] = 'application/json';
 
-  const res = await fetch(`/api${path}`, {
-    ...options,
-    headers,
-    body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
-  });
+  let res;
+  try {
+    res = await fetch(`/api${path}`, {
+      ...options,
+      headers,
+      body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
+    });
+  } catch {
+    // Sem rede o navegador só diz "Failed to fetch"
+    throw new ApiError(0, 'Não foi possível conectar ao servidor. Verifique sua internet e tente de novo.');
+  }
 
   if (res.status === 204) return null;
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     if (res.status === 401) window.dispatchEvent(new Event('auth:unauthorized'));
-    throw new ApiError(res.status, data?.error ?? 'Erro inesperado', data?.details);
+    // Sem corpo JSON (ex.: servidor desligado atrás do proxy)
+    const fallback = res.status >= 500 ? 'O servidor não respondeu. Tente de novo em instantes.' : 'Algo deu errado. Tente de novo.';
+    throw new ApiError(res.status, data?.error ?? fallback, data?.details);
   }
   return data;
 }

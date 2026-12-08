@@ -16,7 +16,7 @@ export default function NewItemPage() {
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => { itemsApi.categories().then(setCategories); }, []);
+  useEffect(() => { itemsApi.categories().then(setCategories).catch(setError); }, []);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -26,7 +26,7 @@ export default function NewItemPage() {
       const formData = new FormData(e.currentTarget);
       if (!formData.get('image')?.size) formData.delete('image');
       const item = await itemsApi.create(formData);
-      navigate(`/objetos/${item.id}`);
+      navigate(`/objetos/${item.id}`, { state: { message: 'Publicação criada com sucesso!' } });
     } catch (err) {
       setError(err);
     } finally {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { conversationsApi } from '../api/services.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
@@ -15,6 +15,10 @@ export default function ConversationPage() {
   const { user } = useAuth();
   const { data, error, loading, reload } = useAsync(() => conversationsApi.get(id), id);
   const [text, setText] = useState('');
+  const [sendError, setSendError] = useState(null);
+  const [sending, setSending] = useState(false);
+  const location = useLocation();
+  const [success, setSuccess] = useState(location.state?.message ?? null);
   const endRef = useRef(null);
 
   // Atualização simples por polling (pode ser trocada por WebSocket depois)
@@ -29,16 +33,27 @@ export default function ConversationPage() {
   }, [messageCount]);
 
   if (loading && !data) return <Loading />;
-  if (error) return <Alert>{error.message}</Alert>;
+  if (error && !data) return <Alert>{error.message}</Alert>;
 
   const other = data.requester.id === user.id ? data.item.author : data.requester;
 
   const send = async (e) => {
     e.preventDefault();
-    if (!text.trim()) return;
-    await conversationsApi.send(id, text);
-    setText('');
-    reload();
+    if (!text.trim() || sending) return;
+    setSending(true);
+    setSendError(null);
+    setSuccess(null);
+    try {
+      await conversationsApi.send(id, text);
+      setText('');
+      setSuccess('Mensagem enviada!');
+      reload();
+    } catch (err) {
+      // O texto continua no campo para a pessoa tentar de novo
+      setSendError(`Mensagem não enviada. ${err.message}`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -61,10 +76,15 @@ export default function ConversationPage() {
         })}
         <li ref={endRef} aria-hidden="true" />
       </ol>
+      {/* Um aviso só: o do envio é mais específico que o da atualização automática */}
+      <Alert>{sendError ?? error?.message}</Alert>
+      <Alert type="success">{success}</Alert>
       <form onSubmit={send} className="flex gap-2">
         <label htmlFor="new-msg" className="sr-only">Nova mensagem</label>
         <input id="new-msg" value={text} onChange={(e) => setText(e.target.value)} placeholder="Escreva uma mensagem..." className="min-w-0 flex-1 rounded border border-neutral-400 px-3 py-2" />
-        <button className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700">Enviar</button>
+        <button disabled={sending} className="rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700 disabled:opacity-60">
+          {sending ? 'Enviando...' : 'Enviar'}
+        </button>
       </form>
     </section>
   );

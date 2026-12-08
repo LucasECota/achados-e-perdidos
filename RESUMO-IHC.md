@@ -35,7 +35,7 @@
 | Princípio | Explicação | No site |
 |---|---|---|
 | Visibilidade | As opções podem ser vistas | Menu e filtros à mostra |
-| Feedback | O sistema responde à ação | "Publicando...", prévia da foto |
+| Feedback | O sistema responde à ação | "Publicando...", prévia da foto, "Publicação criada com sucesso!" |
 | Mapeamento | Controle e resultado combinam | Minhas mensagens à direita, as da outra pessoa à esquerda |
 | Restrição | Impede ações inválidas | Data futura bloqueada, só e-mail da UFOP |
 | Consistência | Coisas iguais funcionam igual | Mesmas cores, botões e cards em todas as telas |
@@ -45,14 +45,14 @@
 | Heurística | Explicação | No site |
 |---|---|---|
 | 1. Visibilidade do status | Informar o que está acontecendo | Página atual destacada no menu, "Carregando..." |
-| 2. Mundo real | Falar a língua do usuário | "Perdi algo", "Achei algo" |
+| 2. Mundo real | Falar a língua do usuário | "Perdi algo", "Achei algo", ícone de lixeira para excluir |
 | 3. Controle e liberdade | Permitir voltar ou desistir | "Voltar", "Cancelar", "Limpar filtros", "Reabrir publicação" |
 | 4. Consistência e padrões | Seguir um padrão | Vinho para ação principal, vermelho para excluir |
-| 5. Prevenção de erros | Evitar o erro antes que ocorra | "Confirmar senha", confirmação antes de excluir |
+| 5. Prevenção de erros | Evitar o erro antes que ocorra | "Confirmar senha", confirmação antes de excluir, "Excluir" separado da ação principal |
 | 6. Reconhecer em vez de lembrar | Mostrar as opções | Lista de categorias, exemplos dentro dos campos |
 | 7. Flexibilidade e eficiência | Ter caminhos mais rápidos | "Perdi algo" já abre o formulário marcado |
 | 8. Estética minimalista | Mostrar só o necessário | Só 3 publicações recentes no Início |
-| 9. Recuperação de erros | Explicar o erro e como corrigir | "As senhas não coincidem", aviso de foto maior que 5 MB |
+| 9. Recuperação de erros | Explicar o erro e como corrigir | "As senhas não coincidem", aviso de foto maior que 5 MB, "Mensagem não enviada" sem apagar o texto |
 
 *A heurística 10 (ajuda e documentação) não foi aplicada como página de ajuda.*
 

@@ -23,7 +23,8 @@ export function useAsync(fn, key = '') {
     let active = true;
     fnRef.current().then(
       (data) => active && setResult({ key: requestKey, data, error: null }),
-      (error) => active && setResult({ key: requestKey, data: null, error }),
+      // Mantém os dados anteriores: uma falha ao atualizar não limpa a tela
+      (error) => active && setResult((previous) => ({ key: requestKey, data: previous.data, error })),
     );
     return () => {
       active = false;
