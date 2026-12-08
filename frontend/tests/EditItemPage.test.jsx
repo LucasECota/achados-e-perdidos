@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, Link, RouterProvider, useLocation } from 'react-router';
 import EditItemPage from '../src/pages/EditItemPage.jsx';
+import { dateLimits } from '../src/utils/format.js';
 
 const api = vi.hoisted(() => ({ get: vi.fn(), update: vi.fn(), categories: vi.fn() }));
 const auth = vi.hoisted(() => ({ user: { id: 1 } }));
@@ -51,6 +52,9 @@ describe('Editar publicação', () => {
     await screen.findByRole('option', { name: 'Documentos' });
     expect(screen.getByLabelText('Categoria')).toHaveValue('Documentos');
     expect(screen.getByLabelText('Data em que encontrou')).toHaveValue('2026-12-01');
+    // O calendário não deixa escolher fora do último ano
+    expect(screen.getByLabelText('Data em que encontrou')).toHaveAttribute('min', dateLimits().min);
+    expect(screen.getByLabelText('Data em que encontrou')).toHaveAttribute('max', dateLimits().max);
     expect(screen.getByRole('radio', { name: 'Encontrei um objeto' })).toBeChecked();
     expect(screen.getByRole('img', { name: 'Foto atual da publicação' })).toBeInTheDocument();
   });

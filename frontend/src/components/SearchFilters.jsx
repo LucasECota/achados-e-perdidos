@@ -37,7 +37,7 @@ export default function SearchFilters({ initial, onSearch }) {
       </label>
       <label className="col-span-2 flex flex-col gap-1 text-sm font-medium lg:col-span-1">
         Local
-        <input value={filters.location} onChange={set('location')} placeholder="Ex.: Biblioteca" className={inputClass} />
+        <input value={filters.location} onChange={set('location')} placeholder="Ex.: Biblioteca, Bloco B" className={inputClass} />
       </label>
       <div className="col-span-2 flex gap-2 lg:col-span-5">
         <button type="submit" className="flex-1 rounded bg-ufop-600 px-4 py-2 font-medium text-white hover:bg-ufop-700 sm:flex-none">Buscar</button>

@@ -8,16 +8,32 @@ import { HttpError } from '../utils/HttpError.js';
 
 const authorSelect = { select: { id: true, name: true } };
 
-export const itemSchema = z.object({
+const DAY_MS = 86_400_000;
+const TOO_OLD = 'A data deve ser de no máximo 1 ano atrás';
+
+/** Mais antiga que um ano? (um dia de folga por causa do fuso horário) */
+const isTooOld = (date) => {
+  const limit = new Date();
+  limit.setUTCFullYear(limit.getUTCFullYear() - 1);
+  limit.setUTCHours(0, 0, 0, 0);
+  return date.getTime() < limit.getTime() - DAY_MS;
+};
+
+const itemFields = z.object({
   type: z.enum(ITEM_TYPES, 'Informe se o objeto foi perdido ou encontrado'),
   title: z.string().trim().min(3, 'Informe o nome do objeto').max(100),
   description: z.string().trim().min(5, 'Descreva o objeto').max(1000),
   category: z.enum(CATEGORIES, 'Categoria inválida'),
   location: z.string().trim().min(2, 'Informe o local').max(150),
-  date: z.coerce.date('Data inválida').max(new Date(Date.now() + 86_400_000), 'A data não pode estar no futuro'),
+  date: z.coerce.date('Data inválida').refine((d) => d.getTime() <= Date.now() + DAY_MS, 'A data não pode estar no futuro'),
 });
 
-export const itemUpdateSchema = itemSchema.partial().extend({
+export const itemSchema = itemFields.extend({
+  date: itemFields.shape.date.refine((d) => !isTooOld(d), TOO_OLD),
+});
+
+// Na edição o limite de um ano é conferido em updateItem, só se a data mudar
+export const itemUpdateSchema = itemFields.partial().extend({
   status: z.enum(ITEM_STATUSES).optional(),
 });
 
@@ -99,6 +115,10 @@ export async function createItem(req, res) {
 export async function updateItem(req, res) {
   const current = await findOwnedItem(Number(req.params.id), req.userId);
   const data = { ...req.body };
+  if (data.date && data.date.getTime() !== current.date.getTime() && isTooOld(data.date)) {
+    if (req.file) await removeImage(`/uploads/${req.file.filename}`);
+    throw new HttpError(400, 'Dados inválidos', [{ field: 'date', message: TOO_OLD }]);
+  }
   if (req.file) {
     await removeImage(current.imageUrl);
     data.imageUrl = `/uploads/${req.file.filename}`;

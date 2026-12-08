@@ -35,7 +35,7 @@ export const validItem = (overrides = {}) => ({
   description: 'Garrafa de inox azul com adesivo',
   category: 'Garrafas e utensílios',
   location: 'Biblioteca',
-  date: '2026-11-28',
+  date: new Date().toISOString().slice(0, 10),
   ...overrides,
 });
 

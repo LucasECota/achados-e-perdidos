@@ -166,3 +166,27 @@ describe('GET/PATCH/DELETE /api/items/:id', () => {
     await api().get(`/api/items/${item.id}`).set(auth(ana.token)).expect(404);
   });
 });
+
+const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+
+describe('Limite de um ano na data', () => {
+  const tooOld = { field: 'date', message: 'A data deve ser de no máximo 1 ano atrás' };
+  let token;
+
+  beforeEach(async () => {
+    await resetDb();
+    ({ token } = await createUser());
+  });
+
+  it('aceita quase um ano atrás e recusa mais que isso', async () => {
+    await api().post('/api/items').set(auth(token)).send(validItem({ date: daysAgo(360) })).expect(201);
+    const res = await api().post('/api/items').set(auth(token)).send(validItem({ date: daysAgo(370) })).expect(400);
+    expect(res.body.details).toContainEqual(tooOld);
+  });
+
+  it('também vale ao mudar a data na edição', async () => {
+    const item = await createItem(token);
+    const res = await api().patch(`/api/items/${item.id}`).set(auth(token)).send({ date: daysAgo(370) }).expect(400);
+    expect(res.body.details).toContainEqual(tooOld);
+  });
+});

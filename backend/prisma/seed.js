@@ -30,7 +30,7 @@ async function main() {
   });
 
   const examples = [
-    { image: 'garrafa-termica.svg', type: 'LOST', title: 'Garrafa térmica azul', description: 'Garrafa de inox azul com adesivo da UFOP.', category: 'Garrafas e utensílios', location: 'Bloco de salas ICEB', date: new Date('2026-11-28'), authorId: ana.id },
+    { image: 'garrafa-termica.svg', type: 'LOST', title: 'Garrafa térmica azul', description: 'Garrafa de inox azul com adesivo da UFOP.', category: 'Garrafas e utensílios', location: 'Bloco A, sala 101', date: new Date('2026-11-28'), authorId: ana.id },
     { image: 'chaves.svg', type: 'FOUND', title: 'Chave com chaveiro vermelho', description: 'Molho com 3 chaves e chaveiro vermelho.', category: 'Chaves', location: 'Restaurante Universitário', date: new Date('2026-11-30'), authorId: joao.id },
     { image: 'calculadora.svg', type: 'FOUND', title: 'Calculadora científica', description: 'Casio fx-82, encontrada após a aula de Cálculo.', category: 'Eletrônicos', location: 'Biblioteca', date: new Date('2026-12-01'), authorId: ana.id },
   ];

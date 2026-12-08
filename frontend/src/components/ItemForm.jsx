@@ -5,8 +5,7 @@ import ImageUpload from './ImageUpload.jsx';
 import Alert from './Alert.jsx';
 import UnsavedChangesGuard from './UnsavedChangesGuard.jsx';
 import { toFieldErrors } from '../utils/fieldErrors.js';
-
-const today = () => new Date().toISOString().slice(0, 10);
+import { dateLimits } from '../utils/format.js';
 
 /**
  * Formulário usado para publicar e para editar (mesmo layout nos dois casos).
@@ -44,6 +43,10 @@ export default function ItemForm({ item, initialType = 'LOST', submitLabel, subm
 
   const fe = toFieldErrors(error);
   const isLost = type === 'LOST';
+  const limits = dateLimits();
+  const savedDate = item?.date.slice(0, 10);
+  // Ao editar uma publicação antiga, a data que ela já tem continua válida
+  const minDate = savedDate && savedDate < limits.min ? savedDate : limits.min;
 
   return (
     <>
@@ -71,9 +74,9 @@ export default function ItemForm({ item, initialType = 'LOST', submitLabel, subm
             <option value="" disabled>Selecione...</option>
             {categories.map((c) => <option key={c}>{c}</option>)}
           </FormField>
-          <FormField label={isLost ? 'Data da perda' : 'Data em que encontrou'} name="date" type="date" max={today()} defaultValue={item?.date.slice(0, 10) ?? today()} required error={fe.date} />
+          <FormField label={isLost ? 'Data da perda' : 'Data em que encontrou'} name="date" type="date" min={minDate} max={limits.max} defaultValue={savedDate ?? limits.max} required error={fe.date} />
         </div>
-        <FormField label={isLost ? 'Onde perdeu?' : 'Onde encontrou?'} name="location" required placeholder="Ex.: Biblioteca, sala 12 do ICEB" defaultValue={item?.location} error={fe.location} />
+        <FormField label={isLost ? 'Onde perdeu?' : 'Onde encontrou?'} name="location" required placeholder="Ex.: Biblioteca ou Bloco B, sala 201" defaultValue={item?.location} error={fe.location} />
         <ImageUpload name="image" currentUrl={item?.imageUrl} error={fe.image} />
 
         <div className="flex flex-col gap-2 sm:flex-row-reverse">

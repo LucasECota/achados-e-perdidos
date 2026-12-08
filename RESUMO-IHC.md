@@ -37,7 +37,7 @@
 | Visibilidade | As opções podem ser vistas | Menu e filtros à mostra |
 | Feedback | O sistema responde à ação | "Publicando...", prévia da foto, "Publicação criada com sucesso!" |
 | Mapeamento | Controle e resultado combinam | Minhas mensagens à direita, as da outra pessoa à esquerda |
-| Restrição | Impede ações inválidas | Data futura bloqueada, só e-mail da UFOP |
+| Restrição | Impede ações inválidas | Data só entre um ano atrás e hoje, só e-mail da UFOP |
 | Consistência | Coisas iguais funcionam igual | Mesmas cores, botões e cards; publicar e editar usam o mesmo formulário |
 
 ### Heurísticas de Nielsen
