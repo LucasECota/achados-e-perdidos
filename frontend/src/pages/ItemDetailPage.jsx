@@ -6,6 +6,7 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import Loading from '../components/Loading.jsx';
 import Alert from '../components/Alert.jsx';
 import BackLink from '../components/BackLink.jsx';
+import TrashIcon from '../components/TrashIcon.jsx';
 import { StatusBadge, TypeBadge } from '../components/Badge.jsx';
 import { formatDate } from '../utils/format.js';
 
@@ -20,7 +21,6 @@ function Icon({ path }) {
 const CheckIcon = () => <Icon path="M5 12.5l4.5 4.5L19 7.5" />;
 const ReopenIcon = () => <Icon path="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" />;
 const PencilIcon = () => <Icon path="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" />;
-const TrashIcon = () => <Icon path="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />;
 
 export default function ItemDetailPage() {
   const { id } = useParams();

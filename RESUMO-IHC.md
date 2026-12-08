@@ -48,7 +48,7 @@
 | 2. Mundo real | Falar a língua do usuário | "Perdi algo", "Achei algo", ícones de check (resolver), lápis (editar) e lixeira (excluir) |
 | 3. Controle e liberdade | Permitir voltar ou desistir | "Voltar", "Cancelar", "Limpar filtros", "Reabrir publicação", editar a publicação, excluir conversa |
 | 4. Consistência e padrões | Seguir um padrão | Vinho para ação principal, vermelho para excluir |
-| 5. Prevenção de erros | Evitar o erro antes que ocorra | "Confirmar senha", confirmação antes de excluir, "Excluir" separado da ação principal, aviso "Sair sem salvar?", olho para conferir a senha |
+| 5. Prevenção de erros | Evitar o erro antes que ocorra | "Confirmar senha", confirmação antes de excluir, "Excluir" separado da ação principal, aviso "Sair sem salvar?", olho para conferir a senha, espera de 5 segundos antes de excluir a conta |
 | 6. Reconhecer em vez de lembrar | Mostrar as opções | Lista de categorias, exemplos dentro dos campos |
 | 7. Flexibilidade e eficiência | Ter caminhos mais rápidos | "Perdi algo" já abre o formulário marcado |
 | 8. Estética minimalista | Mostrar só o necessário | Só 3 publicações recentes no Início |

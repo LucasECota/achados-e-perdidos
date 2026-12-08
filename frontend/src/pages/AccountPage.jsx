@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { accountApi } from '../api/services.js';
 import { useAsync } from '../hooks/useAsync.js';
@@ -6,10 +6,14 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import FormField from '../components/FormField.jsx';
 import Loading from '../components/Loading.jsx';
 import Alert from '../components/Alert.jsx';
+import TrashIcon from '../components/TrashIcon.jsx';
 import { toFieldErrors } from '../utils/fieldErrors.js';
 
 const formatLongDate = (iso) =>
   new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+// Tempo para a pessoa ler as consequências antes de poder confirmar
+const WAIT_SECONDS = 5;
 
 function Stat({ label, value }) {
   return (
@@ -29,15 +33,27 @@ export default function AccountPage() {
   const [password, setPassword] = useState('');
   const [deleteError, setDeleteError] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(WAIT_SECONDS);
+  const [dialogOpen, setDialogOpen] = useState(false);
+
+  // Contagem regressiva enquanto o diálogo está aberto
+  useEffect(() => {
+    if (!dialogOpen || secondsLeft === 0) return;
+    const timer = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [dialogOpen, secondsLeft]);
 
   const openDialog = () => {
     setPassword('');
     setDeleteError(null);
+    setSecondsLeft(WAIT_SECONDS);
+    setDialogOpen(true);
     dialogRef.current.showModal();
   };
 
   const confirmDelete = async (e) => {
     e.preventDefault();
+    if (secondsLeft > 0) return;
     setDeleting(true);
     setDeleteError(null);
     try {
@@ -91,8 +107,9 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={openDialog}
-          className="mt-4 rounded border-2 border-red-700 px-4 py-2 font-medium text-red-700 hover:bg-red-50"
+          className="mt-4 inline-flex items-center gap-2 rounded border-2 border-red-700 px-4 py-2 font-medium text-red-700 hover:bg-red-50"
         >
+          <TrashIcon />
           Excluir minha conta
         </button>
       </section>
@@ -101,10 +118,11 @@ export default function AccountPage() {
       <dialog
         ref={dialogRef}
         aria-labelledby="dialog-titulo"
+        onClose={() => setDialogOpen(false)}
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg p-0 shadow-xl backdrop:bg-black/50"
       >
         <form onSubmit={confirmDelete} className="flex flex-col gap-4 p-6" noValidate>
-          <h2 id="dialog-titulo" className="text-lg font-bold text-red-800">Tem certeza?</h2>
+          <h2 id="dialog-titulo" className="text-lg font-bold text-red-800">Tem certeza que quer excluir sua conta?</h2>
           <p className="text-sm text-neutral-700">
             Isso vai apagar sua conta, <strong>{account.stats.lost + account.stats.found} publicação(ões)</strong> e{' '}
             <strong>{account.stats.conversations} conversa(s)</strong>. Digite sua senha para confirmar.
@@ -129,10 +147,11 @@ export default function AccountPage() {
               Cancelar
             </button>
             <button
-              disabled={deleting}
-              className="rounded bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800 disabled:opacity-60"
+              disabled={deleting || secondsLeft > 0}
+              className="inline-flex items-center gap-2 rounded bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800 disabled:opacity-60"
             >
-              {deleting ? 'Excluindo...' : 'Excluir conta'}
+              <TrashIcon />
+              {deleting ? 'Excluindo...' : secondsLeft > 0 ? `Excluir conta (${secondsLeft})` : 'Excluir conta'}
             </button>
           </div>
         </form>

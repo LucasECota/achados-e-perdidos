@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, Link, RouterProvider, useLocation } from 'react-router';
 import EditItemPage from '../src/pages/EditItemPage.jsx';
 
@@ -32,6 +32,8 @@ const renderPage = () => {
 
 const typeTitle = async (value) => {
   await screen.findByRole('option', { name: 'Documentos' });
+  // Garante que o useBlocker já se registrou (ele faz isso em efeitos)
+  await act(async () => {});
   fireEvent.change(screen.getByLabelText('Nome do objeto'), { target: { value } });
 };
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { conversationsApi } from '../api/services.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
@@ -17,7 +17,6 @@ const initials = (name) => {
 
 export default function ConversationsPage() {
   const { user } = useAuth();
-  const location = useLocation();
   const { data, error, loading, reload } = useAsync(() => conversationsApi.list());
   const [success, setSuccess] = useState(null);
 
@@ -27,7 +26,7 @@ export default function ConversationsPage() {
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4">
       <h1 className="text-2xl font-bold">Mensagens</h1>
-      <Alert type="success">{success ?? location.state?.message}</Alert>
+      <Alert type="success">{success}</Alert>
       {!data.length && <p className="text-neutral-600">Nenhuma conversa ainda.</p>}
       <ul className="flex flex-col gap-3">
         {data.map((c) => {

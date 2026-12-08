@@ -1,17 +1,10 @@
 import { useRef, useState } from 'react';
 import { conversationsApi } from '../api/services.js';
 import Alert from './Alert.jsx';
-
-function TrashIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-    </svg>
-  );
-}
+import TrashIcon from './TrashIcon.jsx';
 
 /** Botão de lixeira que pede confirmação antes de excluir a conversa. */
-export default function DeleteConversationButton({ conversationId, name, onDeleted, className, children }) {
+export default function DeleteConversationButton({ conversationId, name, onDeleted, className }) {
   const dialogRef = useRef(null);
   const [error, setError] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -39,7 +32,6 @@ export default function DeleteConversationButton({ conversationId, name, onDelet
     <>
       <button type="button" onClick={open} aria-label={`Excluir conversa com ${name}`} title="Excluir conversa" className={className}>
         <TrashIcon />
-        {children}
       </button>
       <dialog ref={dialogRef} aria-label="Excluir conversa" className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg p-0 text-left shadow-xl backdrop:bg-black/50">
         <div className="flex flex-col gap-4 p-6">
