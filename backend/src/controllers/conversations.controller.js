@@ -11,6 +11,18 @@ const participantsInclude = {
   requester: { select: { id: true, name: true } },
 };
 
+/** Quando este usuário excluiu a conversa (null se nunca excluiu). */
+const deletedAtFor = (c, userId) => (c.requesterId === userId ? c.requesterDeletedAt : c.ownerDeletedAt);
+
+/** Uma conversa excluída só reaparece se chegar mensagem nova depois da exclusão. */
+export const isVisibleTo = (c, userId, lastMessage) => {
+  const deletedAt = deletedAtFor(c, userId);
+  return !deletedAt || (lastMessage != null && lastMessage.createdAt > deletedAt);
+};
+
+/** Não revela à outra pessoa quando (ou se) a conversa foi excluída. */
+const publicConversation = ({ requesterDeletedAt: _requester, ownerDeletedAt: _owner, ...conversation }) => conversation;
+
 /** Busca a conversa e garante que o usuário é o autor do item ou o interessado. */
 async function findConversationFor(id, userId) {
   const conversation = await prisma.conversation.findUnique({
@@ -39,7 +51,7 @@ export async function startConversation(req, res) {
   await prisma.message.create({
     data: { conversationId: conversation.id, senderId: req.userId, content: req.body.content },
   });
-  res.status(201).json(conversation);
+  res.status(201).json(publicConversation(conversation));
 }
 
 export async function listConversations(req, res) {
@@ -53,11 +65,13 @@ export async function listConversations(req, res) {
     orderBy: { updatedAt: 'desc' },
   });
   res.json(
-    conversations.map(({ messages, _count, ...c }) => ({
-      ...c,
-      lastMessage: messages[0] ?? null,
-      unreadCount: _count.messages,
-    })),
+    conversations
+      .filter((c) => isVisibleTo(c, req.userId, c.messages[0]))
+      .map(({ messages, _count, ...c }) => ({
+        ...publicConversation(c),
+        lastMessage: messages[0] ?? null,
+        unreadCount: _count.messages,
+      })),
   );
 }
 
@@ -68,11 +82,12 @@ export async function getConversation(req, res) {
     where: { conversationId: conversation.id, senderId: { not: req.userId }, readAt: null },
     data: { readAt: new Date() },
   });
+  const deletedAt = deletedAtFor(conversation, req.userId);
   const messages = await prisma.message.findMany({
-    where: { conversationId: conversation.id },
+    where: { conversationId: conversation.id, createdAt: deletedAt ? { gt: deletedAt } : undefined },
     orderBy: { createdAt: 'asc' },
   });
-  res.json({ ...conversation, messages });
+  res.json({ ...publicConversation(conversation), messages });
 }
 
 export async function sendMessage(req, res) {
@@ -84,4 +99,20 @@ export async function sendMessage(req, res) {
     prisma.conversation.update({ where: { id: conversation.id }, data: { updatedAt: new Date() } }),
   ]);
   res.status(201).json(message);
+}
+
+/** Exclui a conversa só para quem pediu: a outra pessoa mantém o histórico. */
+export async function deleteConversation(req, res) {
+  const conversation = await findConversationFor(Number(req.params.id), req.userId);
+  const field = conversation.requesterId === req.userId ? 'requesterDeletedAt' : 'ownerDeletedAt';
+  const now = new Date();
+  await prisma.$transaction([
+    // Mantém updatedAt para não mudar a ordem da lista da outra pessoa
+    prisma.conversation.update({ where: { id: conversation.id }, data: { [field]: now, updatedAt: conversation.updatedAt } }),
+    prisma.message.updateMany({
+      where: { conversationId: conversation.id, senderId: { not: req.userId }, readAt: null },
+      data: { readAt: now },
+    }),
+  ]);
+  res.status(204).end();
 }

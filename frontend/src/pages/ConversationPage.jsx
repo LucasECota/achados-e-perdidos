@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { conversationsApi } from '../api/services.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import Loading from '../components/Loading.jsx';
 import Alert from '../components/Alert.jsx';
 import BackLink from '../components/BackLink.jsx';
+import DeleteConversationButton from '../components/DeleteConversationButton.jsx';
 import { formatDateTime } from '../utils/format.js';
 
 const POLL_MS = 5000;
@@ -18,6 +19,7 @@ export default function ConversationPage() {
   const [sendError, setSendError] = useState(null);
   const [sending, setSending] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const [success, setSuccess] = useState(location.state?.message ?? null);
   const endRef = useRef(null);
 
@@ -59,9 +61,19 @@ export default function ConversationPage() {
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4">
       <BackLink fallback="/mensagens" historyBack={false}>Todas as conversas</BackLink>
-      <header>
-        <h1 className="text-xl font-bold">Conversa com {other.name}</h1>
-        <p className="text-sm text-neutral-600">Sobre: <Link to={`/objetos/${data.item.id}`} className="underline">{data.item.title}</Link></p>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold">Conversa com {other.name}</h1>
+          <p className="text-sm text-neutral-600">Sobre: <Link to={`/objetos/${data.item.id}`} className="underline">{data.item.title}</Link></p>
+        </div>
+        <DeleteConversationButton
+          conversationId={data.id}
+          name={other.name}
+          onDeleted={() => navigate('/mensagens', { replace: true, state: { message: 'Conversa excluída.' } })}
+          className="inline-flex items-center gap-2 rounded border border-red-700 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+        >
+          Excluir conversa
+        </DeleteConversationButton>
       </header>
       <ol aria-label="Mensagens" aria-live="polite" className="flex max-h-[60dvh] flex-col gap-2 overflow-y-auto rounded-lg bg-white p-3 sm:p-4 shadow-sm">
         {data.messages.map((m) => {

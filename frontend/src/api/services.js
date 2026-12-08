@@ -24,6 +24,7 @@ export const conversationsApi = {
   list: () => api('/conversations'),
   get: (id) => api(`/conversations/${id}`),
   send: (id, content) => api(`/conversations/${id}/messages`, { method: 'POST', body: { content } }),
+  remove: (id) => api(`/conversations/${id}`, { method: 'DELETE' }),
 };
 
 export const accountApi = {

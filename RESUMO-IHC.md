@@ -46,7 +46,7 @@
 |---|---|---|
 | 1. Visibilidade do status | Informar o que está acontecendo | Página atual destacada no menu, "Carregando..." |
 | 2. Mundo real | Falar a língua do usuário | "Perdi algo", "Achei algo", ícones de check (resolver), lápis (editar) e lixeira (excluir) |
-| 3. Controle e liberdade | Permitir voltar ou desistir | "Voltar", "Cancelar", "Limpar filtros", "Reabrir publicação", editar a publicação |
+| 3. Controle e liberdade | Permitir voltar ou desistir | "Voltar", "Cancelar", "Limpar filtros", "Reabrir publicação", editar a publicação, excluir conversa |
 | 4. Consistência e padrões | Seguir um padrão | Vinho para ação principal, vermelho para excluir |
 | 5. Prevenção de erros | Evitar o erro antes que ocorra | "Confirmar senha", confirmação antes de excluir, "Excluir" separado da ação principal, aviso "Sair sem salvar?", olho para conferir a senha |
 | 6. Reconhecer em vez de lembrar | Mostrar as opções | Lista de categorias, exemplos dentro dos campos |

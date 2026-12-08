@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
 import { UPLOAD_DIR } from '../middlewares/upload.js';
 import { HttpError } from '../utils/HttpError.js';
+import { isVisibleTo } from './conversations.controller.js';
 
 export const deleteAccountSchema = z.object({
   password: z.string().min(1, 'Informe sua senha para confirmar'),
@@ -22,9 +23,13 @@ export async function getAccount(req, res) {
     prisma.item.count({ where: { authorId: req.userId, type: 'LOST' } }),
     prisma.item.count({ where: { authorId: req.userId, type: 'FOUND' } }),
     prisma.item.count({ where: { authorId: req.userId, status: 'RESOLVED' } }),
-    prisma.conversation.count({
-      where: { OR: [{ requesterId: req.userId }, { item: { authorId: req.userId } }] },
-    }),
+    // Não conta as conversas que a pessoa excluiu
+    prisma.conversation
+      .findMany({
+        where: { OR: [{ requesterId: req.userId }, { item: { authorId: req.userId } }] },
+        include: { messages: { orderBy: { createdAt: 'desc' }, take: 1 } },
+      })
+      .then((list) => list.filter((c) => isVisibleTo(c, req.userId, c.messages[0])).length),
   ]);
 
   res.json({ ...user, stats: { lost, found, resolved, conversations } });

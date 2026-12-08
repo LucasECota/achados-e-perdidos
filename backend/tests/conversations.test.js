@@ -84,3 +84,40 @@ describe('Contato entre usuários', () => {
     expect(list.body[0].unreadCount).toBe(0);
   });
 });
+
+const list = async (token) => (await api().get('/api/conversations').set(auth(token)).expect(200)).body;
+const wait = () => new Promise((resolve) => setTimeout(resolve, 10));
+
+describe('Excluir conversa', () => {
+  let id;
+
+  beforeEach(async () => {
+    id = (await contact(interessado.token, 'Mensagem antiga').expect(201)).body.id;
+    await wait();
+  });
+
+  it('some só para quem excluiu', async () => {
+    await api().delete(`/api/conversations/${id}`).set(auth(dono.token)).expect(204);
+    expect(await list(dono.token)).toEqual([]);
+    expect(await list(interessado.token)).toHaveLength(1);
+
+    const other = await api().get(`/api/conversations/${id}`).set(auth(interessado.token)).expect(200);
+    expect(other.body.messages).toHaveLength(1);
+    expect(other.body).not.toHaveProperty('ownerDeletedAt');
+  });
+
+  it('reaparece com mensagem nova, sem o histórico antigo', async () => {
+    await api().delete(`/api/conversations/${id}`).set(auth(dono.token)).expect(204);
+    await wait();
+    await api().post(`/api/conversations/${id}/messages`).set(auth(interessado.token)).send({ content: 'Oi de novo' }).expect(201);
+
+    expect(await list(dono.token)).toMatchObject([{ id, unreadCount: 1 }]);
+    const mine = await api().get(`/api/conversations/${id}`).set(auth(dono.token)).expect(200);
+    expect(mine.body.messages.map((m) => m.content)).toEqual(['Oi de novo']);
+  });
+
+  it('quem não participa não pode excluir', async () => {
+    await api().delete(`/api/conversations/${id}`).set(auth(intruso.token)).expect(403);
+    expect(await list(dono.token)).toHaveLength(1);
+  });
+});

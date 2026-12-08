@@ -9,6 +9,7 @@ router.use(requireAuth);
 
 router.get('/', conversations.listConversations);
 router.get('/:id', conversations.getConversation);
+router.delete('/:id', conversations.deleteConversation);
 router.post('/:id/messages', validate(conversations.messageSchema), conversations.sendMessage);
 
 export default router;

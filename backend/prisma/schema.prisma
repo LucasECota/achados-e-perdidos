@@ -47,6 +47,9 @@ model Conversation {
   id          Int      @id @default(autoincrement())
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  /// "Excluir conversa" vale só para quem excluiu: guarda quando cada lado fez isso
+  requesterDeletedAt DateTime?
+  ownerDeletedAt     DateTime?
 
   itemId      Int
   item        Item      @relation(fields: [itemId], references: [id], onDelete: Cascade)
