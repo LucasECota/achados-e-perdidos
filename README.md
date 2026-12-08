@@ -1,13 +1,34 @@
 # Achados e Perdidos no Campus
 
-Monorepo com **backend** (Node.js + Express + Prisma/SQLite) e **frontend** (React + Vite + Tailwind).
+Monorepo com **backend** (Node.js + Express + Prisma/PostgreSQL) e **frontend** (React + Vite + Tailwind).
 
 ## Como rodar
+
+É preciso ter o PostgreSQL instalado e rodando. Na primeira vez, crie o usuário e os
+bancos (o segundo é usado só pelos testes). No Ubuntu/WSL:
+
+```bash
+sudo service postgresql start
+```
+
+```bash
+sudo -u postgres psql -c "CREATE ROLE achados LOGIN PASSWORD 'achados' CREATEDB;"
+```
+
+```bash
+sudo -u postgres createdb -O achados achados
+```
+
+```bash
+sudo -u postgres createdb -O achados achados_test
+```
+
+A senha `achados` serve apenas para desenvolvimento local. Depois:
 
 ```bash
 npm install
 cp backend/.env.example backend/.env   # ajuste JWT_SECRET e domínios
-npm run db:migrate                     # cria o banco SQLite
+npm run db:migrate                     # cria as tabelas
 npm run db:seed                        # dados de exemplo (opcional)
 npm run dev                            # API em :3333 e site em :5173
 ```
@@ -65,8 +86,9 @@ npm run check      # lint + testes + build
 ```
 
 - **Lint:** [oxlint](https://oxc.rs/docs/guide/usage/linter), configurado em `.oxlintrc.json`.
-- **Testes da API** (`backend/tests`): Vitest + Supertest, num banco SQLite próprio
-  (`backend/prisma/test.db`, recriado a cada execução). Cobrem cadastro e login,
+- **Testes da API** (`backend/tests`): Vitest + Supertest, num banco PostgreSQL
+  próprio (`achados_test`, esvaziado entre os testes; outro endereço pode ser passado em
+  `TEST_DATABASE_URL`). Cobrem cadastro e login,
   publicações, busca, upload, permissões, mensagens e exclusão de conta.
 - **Testes do frontend** (`frontend/tests`): Vitest + Testing Library, buscando os
   elementos como um leitor de tela faria (por papel e rótulo acessível).

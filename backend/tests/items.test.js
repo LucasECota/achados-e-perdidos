@@ -120,7 +120,7 @@ describe('GET /api/items (busca)', () => {
   it('filtra por tipo, categoria e local', async () => {
     expect(titles(await search({ type: 'FOUND' }))).toEqual(['Calculadora', 'Chave com chaveiro']);
     expect(titles(await search({ category: 'Chaves' }))).toEqual(['Chave com chaveiro']);
-    expect(titles(await search({ location: 'Biblio' }))).toEqual(['Calculadora', 'Garrafa azul']);
+    expect(titles(await search({ location: 'biblio' }))).toEqual(['Calculadora', 'Garrafa azul']);
   });
 
   it('filtra as publicações do próprio usuário', async () => {

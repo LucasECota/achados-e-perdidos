@@ -64,6 +64,9 @@ export function listCategories(_req, res) {
   res.json(CATEGORIES);
 }
 
+/** Contém o texto, sem diferenciar maiúsculas de minúsculas */
+const contains = (text) => ({ contains: text, mode: 'insensitive' });
+
 export async function listItems(req, res) {
   const { q, type, status, category, location, mine, page, pageSize } = req.validatedQuery;
 
@@ -71,10 +74,10 @@ export async function listItems(req, res) {
     type,
     status,
     category: category || undefined,
-    location: location ? { contains: location } : undefined,
+    location: location ? contains(location) : undefined,
     authorId: mine ? req.userId : undefined,
     // Busca por palavra-chave no nome e na descrição
-    OR: q ? [{ title: { contains: q } }, { description: { contains: q } }] : undefined,
+    OR: q ? [{ title: contains(q) }, { description: contains(q) }] : undefined,
   };
 
   const [total, items] = await Promise.all([

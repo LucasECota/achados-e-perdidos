@@ -10,7 +10,7 @@
 | **Vite** | Roda o site no desenvolvimento e gera a versão final |
 | **Tailwind CSS** | Estilos, cores da UFOP e responsividade |
 | **Node.js + Express** | Servidor e API |
-| **Prisma + SQLite** | Acesso ao banco e armazenamento dos dados |
+| **Prisma + PostgreSQL** | Acesso ao banco e armazenamento dos dados |
 | **JWT + bcrypt** | Login e proteção das senhas |
 | **Multer** | Upload das fotos |
 | **Zod** | Validação dos dados no servidor |

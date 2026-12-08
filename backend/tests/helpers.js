@@ -6,6 +6,10 @@ export const api = () => request(app);
 
 /** Apaga todos os dados entre os testes (a ordem respeita as chaves estrangeiras). */
 export async function resetDb() {
+  // Trava de segurança: só apaga um banco cujo nome termine em "_test"
+  if (!new URL(process.env.DATABASE_URL).pathname.endsWith('_test')) {
+    throw new Error('Os testes só podem rodar em um banco com nome terminado em "_test"');
+  }
   await prisma.message.deleteMany();
   await prisma.conversation.deleteMany();
   await prisma.item.deleteMany();
