@@ -1,6 +1,70 @@
 # Achados e Perdidos no Campus
 
-Monorepo com **backend** (Node.js + Express + Prisma/PostgreSQL) e **frontend** (React + Vite + Tailwind).
+Site para a comunidade da UFOP divulgar objetos perdidos e encontrados e combinar a devolução.
+Projeto da disciplina de Interação Humano-Computador (IHC), criado por **Lucas Emanuel Cota
+Carneiro**, aluno de Engenharia de Computação da UFOP.
+
+![Tela inicial do site](docs/imagens/inicio.png)
+
+## O que dá para fazer
+
+- Entrar com o e-mail institucional da UFOP
+- Publicar um objeto perdido ou encontrado, com foto
+- Buscar por nome, palavra-chave, categoria e local
+- Conversar com quem publicou, sem expor telefone ou e-mail
+- Editar, marcar como resolvido ou excluir as próprias publicações
+- Usar no computador e no celular
+
+## Como funciona
+
+As telas abaixo usam pessoas e objetos fictícios.
+
+### 1. Entrar e buscar um objeto
+
+Depois de entrar, digite o que procura na tela inicial e abra a publicação para ver os detalhes.
+
+![Animação: login, busca por "chave" e abertura da publicação](docs/imagens/buscar.gif)
+
+### 2. Publicar um objeto
+
+Em **Publicar**, informe se perdeu ou encontrou, descreva o objeto, diga onde foi e, se quiser,
+envie uma foto.
+
+![Animação: preenchimento do formulário, envio da foto e publicação](docs/imagens/publicar.gif)
+
+### 3. Falar com quem publicou
+
+Na página do objeto, escreva uma mensagem. A conversa continua na aba **Mensagens**.
+
+![Animação: envio de uma mensagem para quem encontrou a calculadora](docs/imagens/mensagem.gif)
+
+## Telas
+
+| Entrar | Busca com filtros |
+|:---:|:---:|
+| ![Entrar](docs/imagens/login.png) | ![Busca com filtros](docs/imagens/objetos.png) |
+
+| Sua publicação | Minha conta |
+|:---:|:---:|
+| ![Sua publicação](docs/imagens/minha-publicacao.png) | ![Minha conta](docs/imagens/minha-conta.png) |
+
+| Lista de conversas | Conversa |
+|:---:|:---:|
+| ![Lista de conversas](docs/imagens/mensagens.png) | ![Conversa](docs/imagens/conversa.png) |
+
+### No celular
+
+| Início | Menu | Conversa |
+|:---:|:---:|:---:|
+| <img src="docs/imagens/celular-inicio.png" alt="Tela inicial no celular" width="260"> | <img src="docs/imagens/celular-menu.png" alt="Menu aberto no celular" width="260"> | <img src="docs/imagens/celular-conversa.png" alt="Conversa no celular" width="260"> |
+
+## Tecnologias
+
+- **Frontend:** React, Vite e Tailwind CSS
+- **Backend:** Node.js, Express e Prisma
+- **Banco de dados:** PostgreSQL
+
+As técnicas de IHC aplicadas no site estão em [RESUMO-IHC.md](RESUMO-IHC.md).
 
 ## Como rodar
 
